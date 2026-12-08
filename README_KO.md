@@ -6,6 +6,21 @@ ComfyUI용 무료 오픈소스 확장 기능입니다. 이미지를 배치로 �
 
 ![비주얼 피니셔 패널과 이미지 갤러리](docs/images/01_hero.webp)
 
+## 📢 Restore 2.01 업데이트 예정 — Stable Diffusion web UI 전용
+
+**이 업데이트는 ComfyUI용이 아니며, Visual Finisher의 업데이트도 아닙니다.** Restore는 **Stable Diffusion web UI** · **stable-diffusion-webui** · **Web UI** (AUTOMATIC1111, A1111, SD WebUI, Auto1111) 전용으로 만든 별도의 확장 기능입니다. ComfyUI에서는 작동하지 않습니다.
+
+Stable Diffusion web UI를 쓰신다면, Restore 2.01에서 다음이 달라집니다.
+
+- **더 많은 이미지:** 한 번에 4,000장 ~ 5,000장까지 복원합니다 (기존 2,000장).
+- **진행률 막대:** 예상 총 시간, 남은 시간, 실제 소요 시간을 표시합니다.
+- **정렬 선택:** 최신순(기본값) 또는 오래된순을 고를 수 있습니다.
+- **즉시 원본 표시:** 맨 왼쪽 이미지가 원본으로 바로 열려, ✨를 바로 쓸 수 있습니다.
+- **부드러운 썸네일:** 썸네일을 200장 단위로 불러옵니다.
+- **깔끔한 패널:** 간결한 한 줄 배치로 정리했습니다.
+
+자세한 내용과 업데이트 방법: [Restore 저장소](https://github.com/flynbird-cyber/Restore)
+
 ## 빠른 시작
 
 1. **설치** — 업데이트할 때는 보관할 임시 결과를 먼저 저장하고 ComfyUI를 종료합니다. 이전 Visual Finisher 폴더만 `ComfyUI/custom_nodes` 밖으로 옮깁니다. 이전 폴더 이름은 `ComfyUI-Restore-Studio`일 수 있습니다. [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases)에서 ZIP을 받아 압축을 풀고 `Visual-Finisher` 폴더를 `ComfyUI/custom_nodes`에 넣습니다. Git으로 설치하려면 `ComfyUI/custom_nodes`에서 `git clone https://github.com/flynbird-cyber/Visual-Finisher.git`을 실행합니다.
