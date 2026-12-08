@@ -6,6 +6,21 @@ Batch-generate images, restore your image gallery, and inspect, post-process, an
 
 ![Visual Finisher panel and image gallery](docs/images/01_hero.webp)
 
+## 📢 Restore 2.01 is coming soon — for Stable Diffusion web UI only
+
+**This update is not for ComfyUI or Visual Finisher.** Restore is a separate extension made only for **Stable Diffusion web UI** · **stable-diffusion-webui** · **Web UI** (AUTOMATIC1111, A1111, SD WebUI, Auto1111). It does not run in ComfyUI.
+
+If you use Stable Diffusion web UI, Restore 2.01 will bring:
+
+* **More images:** Restore 4,000 to 5,000 images at once (previously 2,000).
+* **Progress bar:** Estimated total time, remaining time, and actual elapsed time.
+* **Sort order:** Newest first (default) or Oldest first.
+* **Instant main preview:** The leftmost image opens as the full original, ready for ✨.
+* **Smooth thumbnails:** Thumbnails load in batches of 200.
+* **Cleaner panel:** A compact, one-line layout.
+
+Details and update instructions: [Restore repository](https://github.com/flynbird-cyber/Restore)
+
 ## Quick Start
 
 1. **Install.** If you are updating, save any temporary results you want to keep before closing ComfyUI. Move only the previous Visual Finisher folder (possibly named `ComfyUI-Restore-Studio`) out of `ComfyUI/custom_nodes`. Download the ZIP from [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases), extract it, and place the `Visual-Finisher` folder in `ComfyUI/custom_nodes`. For a Git installation, run `git clone https://github.com/flynbird-cyber/Visual-Finisher.git` from `ComfyUI/custom_nodes`.
