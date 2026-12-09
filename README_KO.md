@@ -204,7 +204,7 @@ ComfyUI 로그 수준이 `INFO`(기본값), `DETAIL` 또는 `DEBUG`이면 대화
 
 ## 관련 프로젝트
 
-- [Restore](https://github.com/flynbird-cyber/Restore/blob/main/README_KO.md) — **txt2img Gallery Recovery for Stable Diffusion web UI (AUTOMATIC1111).** 저장 PNG를 생성정보와 함께 최대 5,000장까지 txt2img 갤러리로 복원합니다. Stable Diffusion web UI 전용이며 ComfyUI에서는 작동하지 않습니다.
+- [Restore](https://github.com/flynbird-cyber/Restore/blob/main/README_KO.md) — **txt2img Gallery Recovery for Stable Diffusion web UI (AUTOMATIC1111).** **Restore v2.01이 출시됐습니다.** 저장 PNG를 생성정보와 함께 최대 **5,000장**까지 txt2img 갤러리로 복원합니다. Stable Diffusion web UI 전용이며 ComfyUI에서는 작동하지 않습니다. [v2.01 릴리스 노트](https://github.com/flynbird-cyber/Restore/releases/tag/v2.01)
 - [기업·연구용 에디션](#에디션) — 대규모 이미지 자료 검수를 위한 설계 단계.
 
 ## 에디션

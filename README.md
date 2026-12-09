@@ -202,7 +202,7 @@ Collaboration, consulting, and research inquiries are welcome.
 
 ## Related projects
 
-- [Restore](https://github.com/flynbird-cyber/Restore#readme) — **txt2img Gallery Recovery for Stable Diffusion web UI (AUTOMATIC1111).** Restores up to 5,000 saved PNGs to the txt2img gallery with their generation parameters. For Stable Diffusion web UI only; it does not run in ComfyUI.
+- [Restore](https://github.com/flynbird-cyber/Restore#readme) — **txt2img Gallery Recovery for Stable Diffusion web UI (AUTOMATIC1111).** **Restore v2.01 is now available.** It restores up to **5,000 saved PNGs** to the txt2img gallery with their generation parameters. For Stable Diffusion web UI only; it does not run in ComfyUI. [v2.01 release notes](https://github.com/flynbird-cyber/Restore/releases/tag/v2.01)
 - [Enterprise & Research Edition](#editions) is a design-stage project for reviewing large image collections.
 
 ## Editions
