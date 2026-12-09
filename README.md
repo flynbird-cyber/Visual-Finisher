@@ -1,40 +1,71 @@
-# Visual Finisher for ComfyUI v2.05
+# Visual Finisher for ComfyUI
 
-Batch-generate images, restore your image gallery, and inspect, post-process, and save selected results with this free, open-source extension for ComfyUI. Gallery restoration requires no separate gallery extension, additional packages, or models. [한국어 설명서](README_KO.md)
+![README views](https://visitor-badge.laobi.icu/badge?page_id=flynbird-cyber.Visual-Finisher&left_text=README%20views) [![AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
 
-**Enterprise & Research Edition (Design Stage)** is a separate edition for organizations that manage large image collections. The design target is to manage records for up to **20 billion images**. For deployment and technical consulting inquiries, contact `for999dev@gmail.com`.
+A free, open-source **ComfyUI** extension for batch generation, restoring up to **20,000 saved images** to a gallery, and post-processing and inspecting selected results.
 
-![Visual Finisher panel and image gallery](docs/images/01_hero.webp)
+[Install](#installation) · [Update](#updating-visual-finisher) · [First restore](#first-restore) · [Demo](#demo) · [한국어](README_KO.md)
 
-## 📢 Restore 2.01 is now available — for Stable Diffusion web UI only
+[v2.05 release notes](https://github.com/flynbird-cyber/Visual-Finisher/releases/tag/v2.05) · [Commercial licensing inquiries](#developer-and-contact) · [Collaboration welcome](#developer-and-contact)
 
-**This update is not for ComfyUI or Visual Finisher.** Restore is a separate extension made only for **Stable Diffusion web UI** · **stable-diffusion-webui** · **Web UI** (AUTOMATIC1111, A1111, SD WebUI, Auto1111). It does not run in ComfyUI.
+![Visual Finisher gallery and post-processing panel after restoring 385 saved images](https://github.com/user-attachments/assets/46ca25fd-eb2c-4288-9eee-a839a54fa015)
 
-Restore 2.01 is now available for Stable Diffusion web UI:
+*The Standard Edition release build after restoring 385 saved images.*
 
-* **More images:** Restore up to 5,000 images at once (previously 2,000).
-* **Progress bar:** Estimated total time, remaining time, and actual elapsed time.
-* **Sort order:** Newest first (default) or Oldest first.
-* **Instant main preview:** The leftmost image opens as the full original, ready for ✨.
-* **Smooth thumbnails:** Thumbnails load in batches of 200.
-* **Cleaner panel:** A compact, one-line layout.
+<a name="quick-start"></a>
 
-Details: [Restore 2.01 release](https://github.com/flynbird-cyber/Restore/releases/tag/v2.01) · [Update instructions](https://github.com/flynbird-cyber/Restore#updating-restore)
+## Installation
 
-## Quick Start
+1. Close ComfyUI.
+2. Choose one installation method. Official downloads are available from this GitHub repository.
+   - **Release ZIP** — Download the [Standard Edition ZIP](https://github.com/flynbird-cyber/Visual-Finisher/releases/download/v2.05/Visual-Finisher-v2.05-Standard.zip). Extract it and place the `Visual-Finisher` folder in `ComfyUI/custom_nodes`.
+   - **Git** — Open a terminal in `ComfyUI/custom_nodes` and run `git clone https://github.com/flynbird-cyber/Visual-Finisher.git`.
+3. Keep one installation folder. Verify that `__init__.py` is directly inside `Visual-Finisher`.
 
-1. **Install.** If you are updating, save any temporary results you want to keep before closing ComfyUI. Move only the previous Visual Finisher folder (possibly named `ComfyUI-Restore-Studio`) out of `ComfyUI/custom_nodes`. Download the ZIP from [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases), extract it, and place the `Visual-Finisher` folder in `ComfyUI/custom_nodes`. For a Git installation, run `git clone https://github.com/flynbird-cyber/Visual-Finisher.git` from `ComfyUI/custom_nodes`.
-2. **Restart.** Restart ComfyUI and press **Ctrl+F5** in the ComfyUI browser tab.
-3. **Open.** Open a workflow with a connected post-processing stage. For the included example, open `workflows/Restore_Studio_SDXL-v2.05.json` in ComfyUI. Place an SDXL checkpoint in `ComfyUI/models/checkpoints` if needed, then select it in **Base SDXL · Select checkpoint** and enter your prompts in **Positive prompt** and **Negative prompt**. Click **Visual Finisher** in the top toolbar.
-4. **Restore.** Click **Restore Images**. The gallery loads the most recently modified images first, up to 20,000 per restore. On a fresh installation, place a PNG, JPEG, or WebP image in `ComfyUI/output` before clicking the button.
-5. **Post-process.** Select a thumbnail and click **✦ Run Post-Processing**. When it finishes, use **Before** and **After** to compare the original with the result.
+### Updating Visual Finisher
+
+1. Save any temporary results you want to keep, then close ComfyUI.
+2. Move only the previous Visual Finisher folder out of `ComfyUI/custom_nodes`. It may be named `Visual-Finisher` or `ComfyUI-Restore-Studio`.
+3. Follow the ZIP or Git installation above. Updates keep your saved folders and valid restore count.
+
+### Restart after installation or update
+
+Restart ComfyUI and press **Ctrl+F5** in its browser tab. Use **Visual Finisher** in the canvas toolbar to open the panel and **×** in the panel to return to your existing workflow.
+
+Look for **v2.05** beside the panel title to check the installed version.
+
+## First restore
+
+1. Open a workflow with a connected post-processing stage. For the supplied [Restore_Studio_SDXL-v2.05.json](workflows/Restore_Studio_SDXL-v2.05.json), choose an SDXL checkpoint from `ComfyUI/models/checkpoints` in **Base SDXL · Select checkpoint** and enter positive and negative prompts.
+2. Open **Visual Finisher** from the canvas. If this is a fresh installation, put a PNG, JPEG, or WebP file in `ComfyUI/output`.
+3. Enter **Images to Restore** and click **Restore Images**. The default is **20,000**, the range is **1–20,000**, and each gallery page shows up to **20 thumbnails**. The most recently modified files appear first.
+4. To restore from a different location, click the current folder under **Source Folder Settings** to open the system picker. **Use Default Folder** returns to the ComfyUI output folder. **Load Generated Images** brings in images already shown in the selected output node.
+
+To find an image you just generated, or return to one after accidentally clicking **Run**, start with a restore count of **1–3**. Increase it if more files have been saved in the meantime.
+
+## From selection to result
+
+1. The supplied SDXL workflow starts with **Hires fix** enabled. Select a restored thumbnail and click **✦ Run Post-Processing**.
+2. When it completes, open **Result Images** and use **Before** and **After** to compare the original and the result. **Image Gallery** takes you back to the last selected image and page.
 
 ## Demo
 
+This demo restores the gallery, post-processes a selected image, and compares the result with the original.
+
 https://github.com/user-attachments/assets/5589fc06-82ba-49ed-aa74-67aaec8acc5b
+
+[Download MP4 (24 seconds · 1.2 MB)](https://raw.githubusercontent.com/flynbird-cyber/Visual-Finisher/main/docs/media/visual-finisher-demo.mp4)
+
+## Detailed Guide
+
+Review the output in **Result Images**. Use **Before** and **After** to move one step at a time through the original and its results. The panel shows the current position, such as **Original** or **Result 3 / 5**. **Image Gallery** returns to your last selection and page. In the panel, scroll over the image to zoom and drag the enlarged image to pan. Double-click the image or choose **⛶ View Larger** to open the inspection view. Hover over the image to see how to zoom with the wheel or open the inspection view with a double-click. In the inspection view, **↑** zooms in and **↓** zooms out. **1:1** shows actual pixels, and **Fit to Window** fits the full image in the view. A single click toggles between those two views. Double-click the image, press `Esc`, or click **×** to return to the panel and resume your previous view of the same image. Click **Back to ComfyUI Canvas** to return directly to the canvas. Use the left and right arrow keys to browse. A yellow border marks the selected thumbnail. Thumbnails start at the left. Image navigation and page controls are at the far right. Enter a page number to jump directly. **Page Up** and **Page Down** move one page at a time, and **Home** and **End** jump to the first and last pages. These keys also work when the thumbnail gallery has focus.
+
+Right-click an image to access **Save as…**, **Copy image**, **View at 1:1**, and **Image information**.
 
 <details>
 <summary>More screenshots</summary>
+
+![Visual Finisher panel and image gallery](docs/images/01_hero.webp)
 
 ![Gallery after restoring saved images](docs/images/02_gallery_restore.webp)
 
@@ -50,24 +81,6 @@ https://github.com/user-attachments/assets/5589fc06-82ba-49ed-aa74-67aaec8acc5b
 
 </details>
 
-## Detailed Guide
-
-Official downloads are available only from this GitHub repository.
-
-1. For a first installation, close ComfyUI. For an update, save any temporary results you want to keep before closing ComfyUI. Move only the previous Visual Finisher folder out of `ComfyUI/custom_nodes`. It may be named `Visual-Finisher` or `ComfyUI-Restore-Studio`. Choose one installation method below.
-   - **Release ZIP** — Download the Standard Edition ZIP from [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases). Extract it and place the `Visual-Finisher` folder in `ComfyUI/custom_nodes`.
-   - **Git** — Open a terminal in `ComfyUI/custom_nodes` and run `git clone https://github.com/flynbird-cyber/Visual-Finisher.git`.
-
-   Keep one installation. Verify that `__init__.py` is directly inside the `Visual-Finisher` folder.
-2. Restart ComfyUI and press **Ctrl+F5** in your ComfyUI browser tab. Your existing workflow stays on the canvas. Click **Visual Finisher** in the top toolbar to open the panel. Click **×** in the upper-right corner of the panel to return to the ComfyUI workflow canvas.
-3. Enter a value in **Images to Restore**. The default is **20,000**, the range is **1–20,000**, and each gallery page shows up to **20 thumbnails**. Click **Restore Images** to load PNG, JPEG, and WebP images with the most recently modified first. Under **Source Folder Settings**, click the current folder to open the system folder picker. Click **Use Default Folder** to return to the ComfyUI output folder. To bring in images already shown in the selected ComfyUI output node, click **Load Generated Images**.
-
-   Updates keep your saved folder settings and valid restore count. To find an image you just generated or return to the image you were viewing after accidentally clicking **Run**, set the restore count to **1–3** and click **Restore Images**. The newest saved images appear first. If more images were saved in the meantime, increase the count as needed.
-
-4. To use the included SDXL example, open `workflows/Restore_Studio_SDXL-v2.05.json` from the installed extension folder in ComfyUI. In the **Base SDXL · Select checkpoint** node, choose an SDXL checkpoint from `ComfyUI/models/checkpoints`. Enter the positive prompt in **Positive prompt** and the negative prompt in **Negative prompt**. **Hires fix** is already on. Select a restored image and click **✦ Run Post-Processing**.
-5. Review the output in **Result Images**. Use **Before** and **After** to move one step at a time through the original and its results. The panel shows the current position, such as **Original** or **Result 3 / 5**. **Image Gallery** returns to your last selection and page. In the panel, scroll over the image to zoom and drag the enlarged image to pan. Double-click the image or choose **⛶ View Larger** to open the inspection view. Hover over the image to see how to zoom with the wheel or open the inspection view with a double-click. In the inspection view, **↑** zooms in and **↓** zooms out. **1:1** shows actual pixels, and **Fit to Window** fits the full image in the view. A single click toggles between those two views. Double-click the image, press `Esc`, or click **×** to return to the panel and resume your previous view of the same image. Click **Back to ComfyUI Canvas** to return directly to the canvas. Use the left and right arrow keys to browse. A yellow border marks the selected thumbnail. Thumbnails start at the left. Image navigation and page controls are at the far right. Enter a page number to jump directly. **Page Up** and **Page Down** move one page at a time, and **Home** and **End** jump to the first and last pages. These keys also work when the thumbnail gallery has focus.
-6. Right-click an image to access **Save as…**, **Copy image**, **View at 1:1**, and **Image information**.
-
 ## Generate from the panel
 
 1. Open your workflow, then open Visual Finisher. If the workflow has multiple **Save Image** or **Preview Image** outputs, select the output you want to inspect in the panel.
@@ -77,6 +90,8 @@ Official downloads are available only from this GitHub repository.
 If the panel cannot read the native queue controls in your frontend layout, use the canvas **Run** button and **Load Generated Images** in Visual Finisher.
 
 **Overall** and **Current Stage** are shared by image generation and post-processing. During generation, Overall estimates the batch progress from completed runs and the active run. Current Stage shows the active node and any steps reported by ComfyUI. A completed batch shows 100% once all requested runs have succeeded.
+
+![Batch generation from the Visual Finisher panel](https://github.com/user-attachments/assets/e197e136-3843-4a33-ae50-c1cb5c22b7a5)
 
 ## First test on a clean Windows Portable installation
 
@@ -98,6 +113,8 @@ Restoration scans the selected folder, then shows restored thumbnails divided by
 Click an image in the output node and press the yellow **✦** to run the post-processing stages enabled in the graph. With a single image, you can press **✦** directly. The result appears in the same output node. To use **Original** while the thumbnail grid is visible, select an image first. **Original** opens the original associated with the selected image. **Visual Finisher** opens the full panel. The toolbar uses the source and result folders configured in the panel.
 
 **✦ Finish Selected Image** appears in the selection toolbar for an output with a connected post-processing stage. Select a thumbnail if the output contains several images. ComfyUI's own run controls stay in the selection toolbar. The panel's output selector follows the canvas and selects the same canvas node when changed. With ComfyUI's job-specific cancellation available, **■ Stop** on the **Overall** row sends a stop request for the active post-processing job. In other environments use the ComfyUI job list.
+
+![Finish Selected Image in the ComfyUI selection toolbar above a Save Image node](https://github.com/user-attachments/assets/add6bef5-93f9-47a0-b2be-4f3d065e9ad2)
 
 ## Result storage
 
@@ -157,6 +174,36 @@ Visual Finisher's progress and completion lines contain no prompt text. For gene
 - A preview appears when the active node sends an intermediate image. The stage progress bar follows the reported sampling steps. Overall progress is estimated from the stages.
 - Result PNGs preserve the source PNG’s text metadata and include separate fields for the post-processing prompt and workflow information.
 
+![Live ADetailer preview and progress during post-processing](https://github.com/user-attachments/assets/145935a4-7499-4286-bf65-f8d4f9fb882a)
+
+## Compatibility and troubleshooting
+
+- Gallery restoration supports PNG, JPEG, and WebP and uses `ComfyUI/output` by default. Gallery restoration uses the supplied controls and needs no separate gallery extension, additional packages, or models.
+- Additional packages and models depend on your workflow. See [Connect your workflow](#connect-your-workflow) for the supplied example and optional nodes.
+- To use the system folder picker, open ComfyUI on the computer where it runs. Windows uses the system dialog. Linux requires a desktop session with Python Tk. [Folder selection](#folder-selection)
+- If Visual Finisher cannot read the native queue controls, use **Run** on the canvas and **Load Generated Images** in the panel. [Generate from the panel](#generate-from-the-panel)
+
+## Issues
+
+Use GitHub Issues for bug reports and feature requests. Include the host and extension versions, reproduction steps, and relevant logs. The maintainer handles code changes. [Report a bug or request a feature](https://github.com/flynbird-cyber/Visual-Finisher/issues)
+
+## License
+
+The Standard Edition is available under the [GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE). Commercial use is permitted under its terms.
+
+## Developer and contact
+
+[u/FOR_000](https://www.reddit.com/user/FOR_000/) · [for999dev@gmail.com](mailto:for999dev@gmail.com)
+
+For a separate commercial license, use the email above. Collaboration, consulting, and research inquiries are welcome.
+
+[Full changelog](CHANGELOG.md)
+
+## Related projects
+
+- [Restore](https://github.com/flynbird-cyber/Restore#readme) restores up to 5,000 saved PNGs to the txt2img gallery in Stable Diffusion web UI (AUTOMATIC1111).
+- [Enterprise & Research Edition](#editions) is a design-stage project for reviewing large image collections.
+
 ## Editions
 
 | | Standard Edition | Enterprise & Research Edition |
@@ -167,9 +214,3 @@ Visual Finisher's progress and completion lines contain no prompt text. For gene
 | Availability | GitHub Releases or git clone | Deployment and technical consulting inquiries |
 
 The Enterprise & Research Edition is designed separately for teams that need to find and review results in large image collections.
-
-## License
-
-Copyright (C) 2026 Taesoo Hong
-
-The Standard Edition is licensed under the [GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE). For commercial licensing inquiries, contact `for999dev@gmail.com`.

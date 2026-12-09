@@ -1,40 +1,71 @@
-# Visual Finisher for ComfyUI v2.05
+# Visual Finisher for ComfyUI
 
-ComfyUI용 무료 오픈소스 확장 기능입니다. 이미지를 배치로 생성하고, 이미지 갤러리를 복원하며, 선택한 이미지를 검수·후처리·저장할 수 있습니다. 갤러리 복원에 별도 확장 기능, 추가 패키지 또는 모델이 필요하지 않습니다. [English](README.md)
+![README 조회수](https://visitor-badge.laobi.icu/badge?page_id=flynbird-cyber.Visual-Finisher&left_text=README%20views) [![AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
 
-**기업·연구용 에디션**(설계 단계)은 대규모 이미지 자료를 관리하는 기관을 위한 별도 판입니다. 설계 목표는 **최대 200억 장의 이미지 항목**을 관리하는 것입니다. 도입 및 기술 자문은 `for999dev@gmail.com`으로 문의해 주십시오.
+**ComfyUI**에서 이미지를 배치로 생성하고, 저장한 이미지를 최대 **20,000장**까지 갤러리로 복원하거나 선택한 이미지를 후처리·검수하는 무료 오픈소스 확장 기능입니다.
 
-![비주얼 피니셔 패널과 이미지 갤러리](docs/images/01_hero.webp)
+[설치](#설치) · [업데이트](#visual-finisher-업데이트) · [첫 복원](#첫-복원) · [시연](#시연-영상) · [English](README.md)
 
-## 📢 Restore 2.01 출시 — Stable Diffusion web UI 전용
+[v2.05 릴리스 노트](https://github.com/flynbird-cyber/Visual-Finisher/releases/tag/v2.05) · [상업 라이선스 문의](#개발자-및-문의) · [협업 문의 환영](#개발자-및-문의)
 
-**이 업데이트는 ComfyUI용이 아니며, Visual Finisher의 업데이트도 아닙니다.** Restore는 **Stable Diffusion web UI** · **stable-diffusion-webui** · **Web UI** (AUTOMATIC1111, A1111, SD WebUI, Auto1111) 전용으로 만든 별도의 확장 기능입니다. ComfyUI에서는 작동하지 않습니다.
+![일반판에서 저장 이미지 385장을 복원한 Visual Finisher 갤러리와 후처리 패널](https://github.com/user-attachments/assets/46ca25fd-eb2c-4288-9eee-a839a54fa015)
 
-Stable Diffusion web UI용 Restore 2.01을 출시했습니다.
+*일반판 출시 빌드에서 저장 이미지 385장을 복원한 화면입니다.*
 
-- **더 많은 이미지:** 한 번에 최대 5,000장까지 복원합니다 (기존 2,000장).
-- **진행률 막대:** 예상 총 시간, 남은 시간, 실제 소요 시간을 표시합니다.
-- **정렬 선택:** 최신순(기본값) 또는 오래된순을 고를 수 있습니다.
-- **즉시 원본 표시:** 맨 왼쪽 이미지가 원본으로 바로 열려, ✨를 바로 쓸 수 있습니다.
-- **부드러운 썸네일:** 썸네일을 200장 단위로 불러옵니다.
-- **깔끔한 패널:** 간결한 한 줄 배치로 정리했습니다.
+<a name="빠른-시작"></a>
 
-[Restore 2.01 릴리스](https://github.com/flynbird-cyber/Restore/releases/tag/v2.01) · [업데이트 방법](https://github.com/flynbird-cyber/Restore/blob/main/README_KO.md#restore-업데이트)
+## 설치
 
-## 빠른 시작
+1. ComfyUI를 종료합니다.
+2. 다음 방법 중 하나를 선택합니다. 공식 설치 파일은 이 GitHub 저장소에서 받을 수 있습니다.
+   - **릴리스 ZIP** — [일반판 설치 ZIP](https://github.com/flynbird-cyber/Visual-Finisher/releases/download/v2.05/Visual-Finisher-v2.05-Standard.zip)을 받고 압축을 풉니다. `Visual-Finisher` 폴더를 `ComfyUI/custom_nodes`에 넣습니다.
+   - **Git** — `ComfyUI/custom_nodes`에서 터미널을 열고 `git clone https://github.com/flynbird-cyber/Visual-Finisher.git`을 실행합니다.
+3. `Visual-Finisher` 폴더 바로 아래에 `__init__.py`가 있는지 확인합니다. 설치 폴더는 한 개만 둡니다.
 
-1. **설치** — 업데이트할 때는 보관할 임시 결과를 먼저 저장하고 ComfyUI를 종료합니다. 이전 Visual Finisher 폴더만 `ComfyUI/custom_nodes` 밖으로 옮깁니다. 이전 폴더 이름은 `ComfyUI-Restore-Studio`일 수 있습니다. [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases)에서 ZIP을 받아 압축을 풀고 `Visual-Finisher` 폴더를 `ComfyUI/custom_nodes`에 넣습니다. Git으로 설치하려면 `ComfyUI/custom_nodes`에서 `git clone https://github.com/flynbird-cyber/Visual-Finisher.git`을 실행합니다.
-2. **재시작** — ComfyUI를 재시작하고 ComfyUI 브라우저 탭에서 **Ctrl+F5**를 누릅니다.
-3. **열기** — 후처리 단계가 연결된 워크플로우를 엽니다. 동봉된 예제를 사용하려면 ComfyUI에서 `workflows/Restore_Studio_SDXL-v2.05.json`을 엽니다. SDXL 체크포인트를 `ComfyUI/models/checkpoints`에 준비하고 **Base SDXL · Select checkpoint**에서 선택합니다. **Positive prompt**와 **Negative prompt**에 각각 긍정·부정 프롬프트를 입력합니다. 상단 도구 모음에서 **Visual Finisher**를 누릅니다.
-4. **복원** — **이미지 복원**(Restore Images)을 누릅니다. 최근 수정된 이미지부터 한 번에 최대 20,000장을 갤러리에 불러옵니다. 처음 설치해 저장된 이미지가 없으면 PNG, JPEG 또는 WebP 이미지 한 장을 `ComfyUI/output`에 넣은 뒤 버튼을 누릅니다.
-5. **후처리** — 썸네일 한 장을 선택하고 **✦ 후처리 실행**(Run Post-Processing)을 누릅니다. 완료되면 **처리 전**(Before)과 **처리 후**(After)로 원본과 결과를 비교합니다.
+### Visual Finisher 업데이트
+
+1. 보관할 임시 결과를 저장한 뒤 ComfyUI를 종료합니다.
+2. 이전 Visual Finisher 폴더만 `ComfyUI/custom_nodes` 밖으로 옮깁니다. 폴더 이름은 `Visual-Finisher` 또는 `ComfyUI-Restore-Studio`일 수 있습니다.
+3. 위 ZIP 또는 Git 설치 절차를 따릅니다. 저장한 폴더 설정과 유효한 복원 수량은 업데이트 후에도 사용합니다.
+
+### 설치 또는 업데이트 직후 재시작
+
+ComfyUI를 재시작하고 브라우저 탭에서 **Ctrl+F5**를 누릅니다. 캔버스 상단의 **Visual Finisher**로 패널을 열고, 패널 오른쪽 위 **×**로 기존 워크플로우 캔버스로 돌아갑니다.
+
+패널 제목 옆에 **v2.05**가 표시되면 설치 버전을 확인한 것입니다.
+
+## 첫 복원
+
+1. 후처리 단계가 연결된 워크플로우를 엽니다. 동봉 예제는 [Restore_Studio_SDXL-v2.05.json](workflows/Restore_Studio_SDXL-v2.05.json)입니다. `ComfyUI/models/checkpoints`에 있는 SDXL 체크포인트를 **Base SDXL · Select checkpoint**에서 선택하고 긍정·부정 프롬프트를 입력합니다.
+2. 캔버스에서 **Visual Finisher**를 엽니다. 처음이라 저장 이미지가 없으면 PNG, JPEG 또는 WebP를 `ComfyUI/output`에 넣습니다.
+3. **복원할 이미지 수**(Images to Restore)를 입력하고 **이미지 복원**(Restore Images)을 누릅니다. 기본값은 **20,000장**, 범위는 **1–20,000장**이며, 페이지당 썸네일을 최대 **20장** 표시합니다. 최근 수정된 파일부터 불러옵니다.
+4. 다른 폴더를 쓰려면 **원본 폴더 설정**(Source Folder Settings)에서 현재 경로를 눌러 시스템 폴더 선택 창을 엽니다. **기본 폴더 사용**(Use Default Folder)은 ComfyUI 출력 폴더로 돌아갑니다. 선택한 출력 노드에 이미 나온 이미지는 **생성 이미지 불러오기**(Load Generated Images)로 가져옵니다.
+
+방금 생성한 이미지나 실수로 **실행**을 눌러 사라진 이미지를 찾으려면 복원 수량을 **1–3장**으로 시작하세요. 그사이 더 많은 파일이 저장됐다면 수량을 늘리면 됩니다.
+
+## 선택한 이미지 후처리
+
+1. 동봉된 SDXL 예제는 **Hires fix**가 기본으로 켜져 있습니다. 복원한 썸네일을 하나 선택하고 **✦ 후처리 실행**(Run Post-Processing)을 누릅니다.
+2. 완료되면 **결과 이미지**(Result Images)에서 **처리 전**(Before)과 **처리 후**(After)로 원본과 결과를 비교합니다. **이미지 갤러리**(Image Gallery)로 돌아가면 마지막으로 선택한 이미지와 페이지를 다시 볼 수 있습니다.
 
 ## 시연 영상
 
+갤러리를 복원하고, 선택한 이미지를 후처리한 뒤 처리 전후를 비교하는 시연입니다.
+
 https://github.com/user-attachments/assets/5589fc06-82ba-49ed-aa74-67aaec8acc5b
+
+[MP4 내려받기 (24초 · 1.2MB)](https://raw.githubusercontent.com/flynbird-cyber/Visual-Finisher/main/docs/media/visual-finisher-demo.mp4)
+
+## 자세한 사용법
+
+**결과 이미지**(Result Images) 탭에서 결과를 확인합니다. **처리 전**과 **처리 후**로 원본과 후처리 결과를 한 단계씩 오갑니다. 패널에 **원본**(Original) 또는 **결과 3 / 5**처럼 현재 위치가 표시됩니다. **이미지 갤러리**(Image Gallery)는 마지막으로 선택한 이미지와 페이지로 돌아갑니다. 패널에서 이미지 위의 휠을 돌려 확대·축소하고, 확대된 이미지를 끌어 이동합니다. 이미지를 더블클릭하거나 **⛶ 크게 보기**(View Larger)를 누르면 검수창이 열립니다. 이미지에 포인터를 올리면 휠 확대·축소와 더블클릭 안내가 두 줄로 표시됩니다. 검수창에서 **↑** 키로 확대하고 **↓** 키로 축소합니다. **1:1**은 실제 픽셀 크기, **화면 맞춤**(Fit to Window)은 이미지 전체를 창에 맞춰 표시합니다. 이미지를 한 번 클릭하면 두 보기 사이를 전환합니다. 이미지를 더블클릭하거나 `Esc` 또는 **×** 버튼을 누르면 패널로 돌아가 같은 이미지에서 보던 확대율과 위치를 복원합니다. **ComfyUI 캔버스로 돌아가기**(Back to ComfyUI Canvas)를 누르면 캔버스로 바로 이동합니다. 좌우 방향키로 이미지를 바꿀 수 있으며, 선택한 썸네일은 노란색 테두리로 표시합니다. 썸네일은 왼쪽부터 표시하고 이미지 이동과 페이지 조작은 오른쪽 끝에 배치합니다. 페이지 번호를 입력하면 해당 페이지로 바로 이동합니다. **Page Up**과 **Page Down**은 이전·다음 페이지, **Home**과 **End**는 첫·마지막 페이지로 이동합니다. 썸네일 갤러리에 포커스가 있으면 키보드에서도 사용할 수 있습니다.
+
+이미지를 우클릭하면 **다른 이름으로 저장**… (Save as…), **이미지 복사**(Copy image), **원본 크기로 보기**(View at 1:1), **이미지 정보**(Image information)를 사용할 수 있습니다.
 
 <details>
 <summary>스크린샷 더 보기</summary>
+
+![비주얼 피니셔 패널과 이미지 갤러리](docs/images/01_hero.webp)
 
 ![저장 이미지를 복원한 갤러리](docs/images/02_gallery_restore.webp)
 
@@ -50,24 +81,6 @@ https://github.com/user-attachments/assets/5589fc06-82ba-49ed-aa74-67aaec8acc5b
 
 </details>
 
-## 자세한 사용법
-
-공식 패키지는 이 GitHub 저장소에서만 받을 수 있습니다.
-
-1. 처음 설치할 때는 ComfyUI를 종료합니다. 업데이트할 때는 보관할 임시 결과를 먼저 저장한 뒤 ComfyUI를 종료합니다. 이전 Visual Finisher 폴더만 `ComfyUI/custom_nodes` 밖으로 옮깁니다. 이전 폴더 이름은 `Visual-Finisher` 또는 `ComfyUI-Restore-Studio`일 수 있습니다. 다음 두 설치 방법 중 하나를 선택합니다.
-   - **릴리스 ZIP** — [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases)에서 일반판 ZIP을 받습니다. 압축을 풀고 `Visual-Finisher` 폴더를 `ComfyUI/custom_nodes`에 넣습니다.
-   - **Git** — `ComfyUI/custom_nodes`에서 터미널을 열고 `git clone https://github.com/flynbird-cyber/Visual-Finisher.git`을 실행합니다.
-
-   확장 기능은 한 번만 설치합니다. `Visual-Finisher` 폴더 바로 아래에 `__init__.py`가 있는지 확인합니다.
-2. ComfyUI를 재시작하고 ComfyUI 브라우저 탭에서 **Ctrl+F5**를 누릅니다. 설치 후 캔버스에는 기존 워크플로우가 유지됩니다. 상단의 **Visual Finisher**를 눌러 패널을 엽니다. 패널 오른쪽 위 **×** 버튼을 누르면 ComfyUI 캔버스로 돌아갑니다.
-3. **복원할 이미지 수**(Images to Restore)를 입력합니다. 기본값은 **20,000장**, 입력 범위는 **1–20,000장**이며 페이지당 썸네일을 최대 **20장** 표시합니다. **이미지 복원**을 누르면 최근 수정된 PNG, JPEG, WebP부터 불러옵니다. **원본 폴더 설정**(Source Folder Settings)에서 현재 경로를 누르면 시스템 폴더 선택 창이 열립니다. **기본 폴더 사용**(Use Default Folder)을 누르면 ComfyUI 출력 폴더로 돌아갑니다. 선택한 ComfyUI 결과 노드에 이미 표시된 이미지는 **생성 이미지 불러오기**(Load Generated Images)로 가져올 수 있습니다.
-
-   업데이트 후에도 저장한 폴더 설정과 유효한 복원 수량을 사용합니다. 방금 생성한 이미지를 찾거나 실수로 **실행**(Run)을 눌러 이전에 보던 이미지를 다시 찾으려면, 복원 수량에 **1–3**을 입력하고 **이미지 복원**을 누르세요. 최근 저장된 이미지부터 표시됩니다. 그사이 여러 장이 새로 저장됐다면 필요한 만큼 수량을 늘리세요.
-
-4. 동봉된 SDXL 예제를 쓰려면 설치 폴더의 `workflows/Restore_Studio_SDXL-v2.05.json`을 ComfyUI에서 직접 엽니다. **Base SDXL · Select checkpoint** 노드에서 `ComfyUI/models/checkpoints`에 있는 SDXL 체크포인트를 선택합니다. **Positive prompt** 노드에는 긍정 프롬프트를, **Negative prompt** 노드에는 부정 프롬프트를 입력합니다. **Hires fix**는 기본으로 켜져 있습니다. 복원한 이미지를 선택하고 **✦ 후처리 실행**을 누릅니다.
-5. **결과 이미지**(Result Images) 탭에서 결과를 확인합니다. **처리 전**과 **처리 후**로 원본과 후처리 결과를 한 단계씩 오갑니다. 패널에 **원본**(Original) 또는 **결과 3 / 5**처럼 현재 위치가 표시됩니다. **이미지 갤러리**(Image Gallery)는 마지막으로 선택한 이미지와 페이지로 돌아갑니다. 패널에서 이미지 위의 휠을 돌려 확대·축소하고, 확대된 이미지를 끌어 이동합니다. 이미지를 더블클릭하거나 **⛶ 크게 보기**(View Larger)를 누르면 검수창이 열립니다. 이미지에 포인터를 올리면 휠 확대·축소와 더블클릭 안내가 두 줄로 표시됩니다. 검수창에서 **↑** 키로 확대하고 **↓** 키로 축소합니다. **1:1**은 실제 픽셀 크기, **화면 맞춤**(Fit to Window)은 이미지 전체를 창에 맞춰 표시합니다. 이미지를 한 번 클릭하면 두 보기 사이를 전환합니다. 이미지를 더블클릭하거나 `Esc` 또는 **×** 버튼을 누르면 패널로 돌아가 같은 이미지에서 보던 확대율과 위치를 복원합니다. **ComfyUI 캔버스로 돌아가기**(Back to ComfyUI Canvas)를 누르면 캔버스로 바로 이동합니다. 좌우 방향키로 이미지를 바꿀 수 있으며, 선택한 썸네일은 노란색 테두리로 표시합니다. 썸네일은 왼쪽부터 표시하고 이미지 이동과 페이지 조작은 오른쪽 끝에 배치합니다. 페이지 번호를 입력하면 해당 페이지로 바로 이동합니다. **Page Up**과 **Page Down**은 이전·다음 페이지, **Home**과 **End**는 첫·마지막 페이지로 이동합니다. 썸네일 갤러리에 포커스가 있으면 키보드에서도 사용할 수 있습니다.
-6. 이미지를 우클릭하면 **다른 이름으로 저장**… (Save as…), **이미지 복사**(Copy image), **원본 크기로 보기**(View at 1:1), **이미지 정보**(Image information)를 사용할 수 있습니다.
-
 ## 패널에서 이미지 생성
 
 1. 워크플로우를 연 뒤 Visual Finisher를 엽니다. **Save Image** 또는 **Preview Image** 노드가 여러 개라면 검수할 출력 노드를 패널에서 선택합니다.
@@ -77,6 +90,8 @@ https://github.com/user-attachments/assets/5589fc06-82ba-49ed-aa74-67aaec8acc5b
 현재 프런트엔드 배치에서 패널이 실행 큐 설정을 읽을 수 없으면 캔버스의 **실행**과 피니셔의 **생성 이미지 불러오기**를 사용합니다.
 
 이미지 생성과 후처리가 **전체**(Overall)와 **현재 단계**(Current stage) 막대를 함께 사용합니다. 생성 중 전체 진행률은 완료한 회차와 현재 회차의 진행 상황을 합산한 추정치입니다. 현재 단계에는 실행 중인 노드와 ComfyUI가 보낸 단계 수치를 표시합니다. 요청한 회차가 모두 성공하면 100%를 표시합니다.
+
+![Visual Finisher 패널에서 배치 생성하는 화면](https://github.com/user-attachments/assets/e197e136-3843-4a33-ae50-c1cb5c22b7a5)
 
 ## 새 Windows 포터블에서 첫 테스트
 
@@ -100,6 +115,8 @@ Windows 포터블을 별도 폴더에 새로 풀고, 이 테스트에서는 동�
 결과 노드에서 이미지를 클릭한 뒤 노란 **✦** 버튼을 누르면 그래프에서 켜 둔 후처리를 실행하고 같은 노드에 결과를 표시합니다. 이미지가 한 장이면 **✦** 버튼을 바로 누르면 됩니다. 썸네일 목록에서 **원본**을 사용하려면 이미지 한 장을 먼저 선택합니다. **원본**은 선택한 이미지와 연결된 원본을 보여 줍니다. **Visual Finisher**는 전체 패널을 엽니다. 상단 도구도 패널에서 지정한 원본 폴더와 결과 폴더를 사용합니다.
 
 후처리 단계가 연결된 결과 노드의 도구 모음에서 **✦ 선택 이미지 후처리**(Finish Selected Image)를 사용할 수 있습니다. 이미지가 여러 장이면 썸네일 하나를 선택합니다. ComfyUI 기본 실행 버튼은 노드 도구 모음에 있습니다. 패널의 결과 노드 선택은 캔버스를 따르며, 패널에서 선택을 바꾸면 캔버스에서도 같은 노드를 선택합니다. 작업별 중지를 지원하는 ComfyUI에서는 **전체** 줄의 **■ 중지**(Stop)로 해당 후처리 작업을 중지할 수 있습니다. 다른 환경에서는 ComfyUI 작업 목록을 사용합니다.
+
+![Save Image 노드 위 ComfyUI 선택 도구 모음의 Finish Selected Image](https://github.com/user-attachments/assets/add6bef5-93f9-47a0-b2be-4f3d065e9ad2)
 
 ## 결과 보관
 
@@ -159,6 +176,36 @@ ComfyUI 로그 수준이 `INFO`(기본값), `DETAIL` 또는 `DEBUG`이면 대화
 - 프리뷰는 실행 중인 노드가 중간 이미지를 보낼 때 표시됩니다. 단계별 진행률은 전달받은 스텝을 기준으로 표시하며 전체 진행률은 단계별 추정값입니다.
 - 결과 PNG에는 원본 PNG의 텍스트 메타데이터가 복사됩니다. 후처리 프롬프트와 워크플로우 정보는 별도 PNG 메타데이터 항목에 저장합니다.
 
+![후처리 중 ADetailer 얼굴 실시간 미리보기 및 진행률](https://github.com/user-attachments/assets/145935a4-7499-4286-bf65-f8d4f9fb882a)
+
+## 호환성 및 문제 해결
+
+- 갤러리 복원은 PNG, JPEG, WebP를 지원하며 기본 출력 폴더는 `ComfyUI/output`입니다. 갤러리 복원에는 별도 확장 기능, 추가 패키지, 모델이 필요하지 않습니다.
+- 추가 모델과 패키지는 연결한 워크플로우에 따라 필요합니다. [노드 연결](#노드-연결)에서 동봉 예제와 선택 기능을 확인하세요.
+- 폴더 선택 창이 열리지 않으면 ComfyUI가 실행 중인 컴퓨터에서 접속하세요. Windows는 시스템 창을 사용하며 Linux는 데스크톱 환경과 Python Tk가 필요합니다. [폴더 선택](#폴더-선택)
+- 패널이 실행 큐 설정을 읽을 수 없으면 캔버스의 **실행**과 **생성 이미지 불러오기**를 이용합니다. [패널에서 이미지 생성](#패널에서-이미지-생성)
+
+## 문제 제보
+
+이 프로젝트는 GitHub Issues에서 버그 제보와 기능 요청을 받습니다. 사용 중인 호스트·확장 기능 버전, 재현 단계, 관련 로그를 함께 남겨 주세요. 코드는 개발자가 관리합니다. [버그 제보·기능 요청](https://github.com/flynbird-cyber/Visual-Finisher/issues)
+
+## 라이선스
+
+일반판은 [GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE)의 조건에 따라 사용, 수정 및 재배포할 수 있습니다. 이 조건을 준수하는 상업적 사용도 허용됩니다.
+
+## 개발자 및 문의
+
+[u/FOR_000](https://www.reddit.com/user/FOR_000/) · [for999dev@gmail.com](mailto:for999dev@gmail.com)
+
+별도 상업 라이선스는 위 이메일로 문의해 주세요. 협업·자문·연구 문의를 환영합니다.
+
+[전체 변경 이력](CHANGELOG_KO.md)
+
+## 관련 프로젝트
+
+- [Restore](https://github.com/flynbird-cyber/Restore/blob/main/README_KO.md) — Stable Diffusion web UI (AUTOMATIC1111)용 txt2img 갤러리 복원 확장 기능. 저장 PNG를 최대 5,000장 복원합니다.
+- [기업·연구용 에디션](#에디션) — 대규모 이미지 자료 검수를 위한 설계 단계.
+
 ## 에디션
 
 | | 일반판(Standard Edition) | 기업·연구용 에디션 |
@@ -169,9 +216,3 @@ ComfyUI 로그 수준이 `INFO`(기본값), `DETAIL` 또는 `DEBUG`이면 대화
 | 제공 방식 | GitHub Releases 또는 git clone | 도입 및 기술 자문 문의 |
 
 기업·연구용 에디션은 대규모 이미지 자료에서 필요한 결과를 찾고 검토하는 기관을 위해 별도로 설계하고 있습니다.
-
-## 라이선스
-
-Copyright (C) 2026 Taesoo Hong
-
-일반판에는 [GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE)이 적용됩니다. 별도 상업 라이선스는 `for999dev@gmail.com`으로 문의해 주십시오.
