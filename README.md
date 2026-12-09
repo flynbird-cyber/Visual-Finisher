@@ -6,20 +6,20 @@ Batch-generate images, restore your image gallery, and inspect, post-process, an
 
 ![Visual Finisher panel and image gallery](docs/images/01_hero.webp)
 
-## 📢 Restore 2.01 is coming soon — for Stable Diffusion web UI only
+## 📢 Restore 2.01 is now available — for Stable Diffusion web UI only
 
 **This update is not for ComfyUI or Visual Finisher.** Restore is a separate extension made only for **Stable Diffusion web UI** · **stable-diffusion-webui** · **Web UI** (AUTOMATIC1111, A1111, SD WebUI, Auto1111). It does not run in ComfyUI.
 
-If you use Stable Diffusion web UI, Restore 2.01 will bring:
+Restore 2.01 is now available for Stable Diffusion web UI:
 
-* **More images:** Restore 4,000 to 5,000 images at once (previously 2,000).
+* **More images:** Restore up to 5,000 images at once (previously 2,000).
 * **Progress bar:** Estimated total time, remaining time, and actual elapsed time.
 * **Sort order:** Newest first (default) or Oldest first.
 * **Instant main preview:** The leftmost image opens as the full original, ready for ✨.
 * **Smooth thumbnails:** Thumbnails load in batches of 200.
 * **Cleaner panel:** A compact, one-line layout.
 
-Details and update instructions: [Restore repository](https://github.com/flynbird-cyber/Restore)
+Details: [Restore 2.01 release](https://github.com/flynbird-cyber/Restore/releases/tag/v2.01) · [Update instructions](https://github.com/flynbird-cyber/Restore#updating-restore)
 
 ## Quick Start
 
