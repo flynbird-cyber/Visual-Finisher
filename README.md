@@ -2,7 +2,7 @@
 
 ![README views](https://visitor-badge.laobi.icu/badge?page_id=flynbird-cyber.Visual-Finisher&left_text=README%20views) [![AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
 
-A free, open-source **ComfyUI** extension for batch generation, restoring up to **20,000 saved images** to a gallery, and post-processing and inspecting selected results.
+**Output Gallery Recovery & Post-Processing for ComfyUI.** A free, open-source **ComfyUI** extension for batch generation, restoring up to **20,000 saved images** to a gallery, and post-processing and inspecting selected results.
 
 [Install](#installation) · [Update](#updating-visual-finisher) · [First restore](#first-restore) · [Demo](#demo) · [한국어](README_KO.md)
 
@@ -202,7 +202,7 @@ Collaboration, consulting, and research inquiries are welcome.
 
 ## Related projects
 
-- [Restore](https://github.com/flynbird-cyber/Restore#readme) restores up to 5,000 saved PNGs to the txt2img gallery in Stable Diffusion web UI (AUTOMATIC1111).
+- [Restore](https://github.com/flynbird-cyber/Restore#readme) — **txt2img Gallery Recovery for Stable Diffusion web UI (AUTOMATIC1111).** Restores up to 5,000 saved PNGs to the txt2img gallery with their generation parameters. For Stable Diffusion web UI only; it does not run in ComfyUI.
 - [Enterprise & Research Edition](#editions) is a design-stage project for reviewing large image collections.
 
 ## Editions

@@ -2,7 +2,7 @@
 
 ![README 조회수](https://visitor-badge.laobi.icu/badge?page_id=flynbird-cyber.Visual-Finisher&left_text=README%20views) [![AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
 
-**ComfyUI**에서 이미지를 배치로 생성하고, 저장한 이미지를 최대 **20,000장**까지 갤러리로 복원하거나 선택한 이미지를 후처리·검수하는 무료 오픈소스 확장 기능입니다.
+**Output Gallery Recovery & Post-Processing for ComfyUI.** **ComfyUI**에서 이미지를 배치로 생성하고, 저장한 이미지를 최대 **20,000장**까지 갤러리로 복원하거나 선택한 이미지를 후처리·검수하는 무료 오픈소스 확장 기능입니다.
 
 [설치](#설치) · [업데이트](#visual-finisher-업데이트) · [첫 복원](#첫-복원) · [시연](#시연-영상) · [English](README.md)
 
@@ -204,7 +204,7 @@ ComfyUI 로그 수준이 `INFO`(기본값), `DETAIL` 또는 `DEBUG`이면 대화
 
 ## 관련 프로젝트
 
-- [Restore](https://github.com/flynbird-cyber/Restore/blob/main/README_KO.md) — Stable Diffusion web UI (AUTOMATIC1111)용 txt2img 갤러리 복원 확장 기능. 저장 PNG를 최대 5,000장 복원합니다.
+- [Restore](https://github.com/flynbird-cyber/Restore/blob/main/README_KO.md) — **txt2img Gallery Recovery for Stable Diffusion web UI (AUTOMATIC1111).** 저장 PNG를 생성정보와 함께 최대 5,000장까지 txt2img 갤러리로 복원합니다. Stable Diffusion web UI 전용이며 ComfyUI에서는 작동하지 않습니다.
 - [기업·연구용 에디션](#에디션) — 대규모 이미지 자료 검수를 위한 설계 단계.
 
 ## 에디션
