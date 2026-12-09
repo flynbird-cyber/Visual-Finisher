@@ -191,13 +191,14 @@ ComfyUI 로그 수준이 `INFO`(기본값), `DETAIL` 또는 `DEBUG`이면 대화
 
 ## 라이선스
 
-일반판은 [GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE)의 조건에 따라 사용, 수정 및 재배포할 수 있습니다. 이 조건을 준수하는 상업적 사용도 허용됩니다.
+- 일반판은 [GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE)의 조건에 따라 사용, 수정 및 재배포할 수 있습니다. 이 조건을 준수하는 상업적 사용도 허용됩니다.
+- **별도 상업 라이선스** — [개발자에게 문의](#개발자-및-문의)해 주세요.
 
 ## 개발자 및 문의
 
 [u/FOR_000](https://www.reddit.com/user/FOR_000/) · [for999dev@gmail.com](mailto:for999dev@gmail.com)
 
-별도 상업 라이선스는 위 이메일로 문의해 주세요. 협업·자문·연구 문의를 환영합니다.
+협업·자문·연구 문의를 환영합니다.
 
 [전체 변경 이력](CHANGELOG_KO.md)
 

@@ -189,13 +189,14 @@ Use GitHub Issues for bug reports and feature requests. Include the host and ext
 
 ## License
 
-The Standard Edition is available under the [GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE). Commercial use is permitted under its terms.
+- The Standard Edition is available under the [GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE). Commercial use is permitted under its terms.
+- **Separate commercial license** — [Contact the developer](#developer-and-contact) to discuss terms.
 
 ## Developer and contact
 
 [u/FOR_000](https://www.reddit.com/user/FOR_000/) · [for999dev@gmail.com](mailto:for999dev@gmail.com)
 
-For a separate commercial license, use the email above. Collaboration, consulting, and research inquiries are welcome.
+Collaboration, consulting, and research inquiries are welcome.
 
 [Full changelog](CHANGELOG.md)
 
