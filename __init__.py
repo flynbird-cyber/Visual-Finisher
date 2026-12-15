@@ -18,12 +18,40 @@ from time import monotonic
 from urllib.parse import urlsplit
 from uuid import UUID, uuid4
 
+from . import style_library
+
 import folder_paths
 from aiohttp import web
 from PIL import Image, ImageOps, PngImagePlugin
 from server import PromptServer
 
-WEB_DIRECTORY = "./web"
+def _panel_directory(root):
+    """Only the current panel may be discovered, even over a hash-named test ZIP."""
+    source = root / "web"
+    # Normal installs serve the checkout directly. No staging or writes.
+    if not any(source.rglob("studio-????????.js")):
+        return "./web", None
+    # ComfyUI enumerates every JS in WEB_DIRECTORY recursively. Leave old
+    # installations untouched and expose only the two current assets for this
+    # process. Keep the directory alive for the lifetime of the module.
+    try:
+        scratch = tempfile.TemporaryDirectory(prefix="visual-finisher-")
+        try:
+            for name in ("studio.js", "studio.css"):
+                shutil.copyfile(source / name, Path(scratch.name) / name)
+        except OSError:
+            scratch.cleanup()
+            raise
+        return str(Path(scratch.name).resolve()), scratch
+    except OSError:
+        logging.getLogger(__name__).exception(
+            "Visual Finisher: cannot isolate legacy scripts. Back up the old installation "
+            "outside custom_nodes, install one complete Visual-Finisher folder and restart."
+        )
+        return None, None
+
+
+WEB_DIRECTORY, _panel_assets = _panel_directory(Path(__file__).resolve().parent)
 ROUTE = "/restore-studio/v04"
 SERVER_SESSION = uuid4().hex
 MAX_RESTORE_COUNT = 20_000
@@ -32,6 +60,35 @@ GROUPS = ("hires", "refiner", "detailer", "freeu", "dynamic", "ultimate")
 TEMP_FOLDER = "restore_studio_v04"
 MISSING_RESULTS_FOLDER = "The results folder is missing. Create it again in Visual Finisher."
 routes = PromptServer.instance.routes
+
+# Never expose the repository or register another panel script under WEB_DIRECTORY.
+_LANGUAGE_ASSETS = frozenset({
+    "connect.mjs", "port.mjs", "buttons.mjs", "catalog.json",
+    *(f"{group}/{file}.mjs" for group in ("basic", "extra") for file in ("frame", "engine")),
+})
+
+@routes.get(ROUTE + "/i18n/{asset:.+}")
+async def language_asset(request):
+    name = request.match_info["asset"]
+    if name not in _LANGUAGE_ASSETS:
+        parts = name.split("/")
+        if (len(parts) not in (4, 5) or parts[0] not in ("basic","extra") or parts[1] != "packs"
+                or not parts[2].isascii() or not parts[2].replace("-", "").isalnum()
+                or not (parts[3:] == ["ui.json"] or
+                        (len(parts) == 5 and parts[3] == "help" and parts[4].endswith(".txt")
+                         and parts[4][:-4].isascii() and parts[4][:-4].replace("-", "").replace("_", "").replace(".", "").isalnum()))):
+            raise web.HTTPNotFound()
+    path = Path(__file__).resolve().parent / "i18n" / name
+    try:
+        if path.resolve(strict=True) != path or not path.is_file():
+            raise web.HTTPNotFound()
+        data = await asyncio.to_thread(path.read_bytes)
+    except (OSError, RuntimeError):
+        raise web.HTTPNotFound()
+    mime = {".json": "application/json", ".mjs":"text/javascript", ".txt":"text/plain"}
+    return web.Response(body=data, content_type=mime[path.suffix], charset="utf-8",
+                        headers={"Cache-Control":"no-store", "X-Content-Type-Options":"nosniff"})
+
 PICKER_LOCK = Lock()
 LOGGER = logging.getLogger(__name__)
 
@@ -297,7 +354,103 @@ async def generation_submitted(request):
     return web.json_response({"registered": run.submitted if run else 0})
 
 
+def bypass_disabled_detailers(prompt):
+    """Detach inactive optional inputs before Comfy validates detector choices.
+    Only modify the submitted API graph, never the saved workflow or other uses.
+    """
+    if not isinstance(prompt, dict):
+        return
+    for item in prompt.values():
+        if not isinstance(item, dict):
+            continue
+        kind = item.get("class_type")
+        inputs = item.get("inputs")
+        if not isinstance(inputs, dict) or inputs.get("enabled") is not False:
+            continue
+        if kind == "RestoreStudioDetailSwitch" or (
+            kind == "RestoreStudioImageStage" and inputs.get("stage") == "detailer"
+            and isinstance(inputs.get("on_true"), list) and len(inputs["on_true"]) == 2
+            and isinstance(inputs["on_true"][0], str)
+            and isinstance(prompt.get(inputs["on_true"][0]), dict)
+            and prompt[inputs["on_true"][0]].get("class_type") == "RestoreStudioDetailSwitch"
+        ):
+            inputs.pop("on_true", None)
+            if kind == "RestoreStudioDetailSwitch":
+                inputs.pop("mask", None)
+
+
+def guard_missing_packages(prompt, registry):
+    """Handle legacy submissions before Comfy validates every class in a prompt.
+
+    Only cut the optional input of a VF switch with a valid off route. Never
+    prune a shared provider, an independent output, or a user's raw graph.
+    """
+    if not isinstance(prompt, dict) or not isinstance(registry, dict):
+        return
+
+    def source(link):
+        if isinstance(link, list) and len(link) == 2 and isinstance(link[0], str) and isinstance(link[1], int):
+            return link[0]
+        return None
+
+    def kind(key):
+        item = prompt.get(key)
+        return item.get("class_type") if isinstance(item, dict) else None
+
+    def fields(key):
+        item = prompt.get(key)
+        return item["inputs"] if isinstance(item, dict) and isinstance(item.get("inputs"), dict) else {}
+
+    candidates = set()
+    for key in prompt:
+        gate, values = kind(key), fields(key)
+        optional = source(values.get("on_true"))
+        node_type = kind(optional)
+        if not isinstance(values.get("enabled"), bool):
+            continue
+        if gate == "RestoreStudioTextStage" and values.get("stage") == "dynamic":
+            if node_type != "DPRandomGenerator" or node_type in registry:
+                continue
+            fallback = values.get("on_false")
+            if not isinstance(fallback, str) and source(fallback) not in prompt:
+                continue
+        elif gate == "RestoreStudioDetailSwitch" or (
+            gate == "RestoreStudioImageStage" and values.get("stage") == "detailer"
+        ):
+            if node_type != "FaceDetailer" or source(values.get("on_false")) not in prompt:
+                continue
+            detector = source(fields(optional).get("bbox_detector"))
+            provider = kind(detector) == "UltralyticsDetectorProvider"
+            if node_type in registry and (not provider or "UltralyticsDetectorProvider" in registry):
+                continue
+            if provider:
+                candidates.add(detector)
+            if source(values.get("mask")) == optional:
+                values.pop("mask", None)
+        else:
+            continue
+        values["enabled"] = False
+        values.pop("on_true", None)
+        candidates.add(optional)
+
+    # A face may reference a detector. Follow all links from outside the
+    # removal set before discarding either, including links from other outputs.
+    if not candidates:
+        return
+    todo = list(prompt.keys() - candidates)
+    while todo:
+        for link in fields(todo.pop()).values():
+            ref = source(link)
+            if ref in candidates:
+                candidates.remove(ref)
+                todo.append(ref)
+    for key in candidates:
+        del prompt[key]
+
+
 def track_terminal_job(payload):
+    guard_missing_packages(payload.get("prompt"), getattr(sys.modules.get("nodes"), "NODE_CLASS_MAPPINGS", None))
+    bypass_disabled_detailers(payload.get("prompt"))
     marker = payload.pop(GENERATION_MARKER, None)
     extra_data = payload.get("extra_data")
     pnginfo = extra_data.get("extra_pnginfo") if isinstance(extra_data, dict) else None
@@ -399,18 +552,76 @@ def remember_folder(kind, path):
     return key
 
 
-def choose_directory(title, start):
+# Use a native dialog for the user's own directory, including Windows portable
+# installations without Tk. The fixed directory never goes through this picker.
+WINDOWS_STYLE_SAVE = r"""
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.Windows.Forms
+$owner = New-Object Windows.Forms.Form
+$owner.Opacity = 0
+$owner.ShowInTaskbar = $false
+$owner.TopMost = $true
+$picker = New-Object Windows.Forms.SaveFileDialog
+try {
+    $picker.Title = $env:VF_PICKER_TITLE
+    $picker.InitialDirectory = $env:VF_PICKER_START
+    $picker.FileName = $env:VF_PICKER_NAME
+    if ($env:VF_PICKER_NAME.EndsWith('.txt')) {
+        $picker.Filter = 'Text (*.txt)|*.txt'
+        $picker.DefaultExt = 'txt'
+    } else {
+        $picker.Filter = 'JSON (*.json)|*.json'
+        $picker.DefaultExt = 'json'
+    }
+    $picker.AddExtension = $true
+    $picker.RestoreDirectory = $true
+    $picker.OverwritePrompt = $false
+    $owner.Show()
+    $owner.Activate()
+    if ($picker.ShowDialog($owner) -eq [Windows.Forms.DialogResult]::OK) {
+        [Console]::Write([Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($picker.FileName)))
+    }
+} finally {
+    $picker.Dispose()
+    $owner.Dispose()
+}
+"""
+
+TK_STYLE_SAVE = """
+import os
+import tkinter as tk
+from tkinter import filedialog
+root = tk.Tk()
+root.withdraw()
+root.attributes('-topmost', True)
+try:
+    ext = 'txt' if os.environ['VF_PICKER_NAME'].endswith('.txt') else 'json'
+    print(filedialog.asksaveasfilename(parent=root, title=os.environ['VF_PICKER_TITLE'],
+        initialdir=os.environ['VF_PICKER_START'], initialfile=os.environ['VF_PICKER_NAME'],
+        defaultextension='.'+ext, filetypes=[(ext.upper(), '*.'+ext)], confirmoverwrite=False))
+finally:
+    root.destroy()
+"""
+
+
+def choose_directory(title, start, suggested=None):
     env = {**os.environ, "VF_PICKER_TITLE": title, "VF_PICKER_START": str(start)}
+    if suggested:
+        env["VF_PICKER_NAME"] = suggested
     if os.name == "nt":
         powershell = Path(os.environ.get("SystemRoot", "C:/Windows")) / "System32/WindowsPowerShell/v1.0/powershell.exe"
-        script = base64.b64encode(WINDOWS_FOLDER_PICKER.encode("utf-16le")).decode("ascii")
+        script = base64.b64encode((WINDOWS_STYLE_SAVE if suggested else WINDOWS_FOLDER_PICKER).encode("utf-16le")).decode("ascii")
         command = [str(powershell), "-NoLogo", "-NoProfile", "-NonInteractive", "-STA", "-EncodedCommand", script]
+    elif sys.platform == "darwin" and suggested:
+        command = ["/usr/bin/osascript", "-e", "on run argv",
+                   "-e", "return POSIX path of (choose file name with prompt (item 1 of argv) default location (POSIX file (item 2 of argv)) default name (item 3 of argv))",
+                   "-e", "end run", title, str(start), suggested]
     elif sys.platform == "darwin":
         command = ["/usr/bin/osascript", "-e", "on run argv",
                    "-e", "return POSIX path of (choose folder with prompt (item 1 of argv) default location (POSIX file (item 2 of argv)))",
                    "-e", "end run", title, str(start)]
     else:
-        command = [sys.executable, "-X", "utf8", "-c", TK_FOLDER_PICKER]
+        command = [sys.executable, "-X", "utf8", "-c", TK_STYLE_SAVE if suggested else TK_FOLDER_PICKER]
     try:
         result = subprocess.run(command, capture_output=True, env=env, timeout=300, check=False,
                                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
@@ -423,7 +634,8 @@ def choose_directory(title, start):
     value = result.stdout.strip()
     if not value:
         return None
-    return Path((base64.b64decode(value) if os.name == "nt" else value).decode("utf-8")).resolve(strict=True)
+    chosen = Path((base64.b64decode(value) if os.name == "nt" else value).decode("utf-8"))
+    return chosen if suggested else chosen.resolve(strict=True)
 
 
 def local_folder_request(request):
@@ -686,6 +898,91 @@ async def create_results_folder(request):
     return web.json_response({"folder": relative})
 
 
+
+# This folder is outside WEB_DIRECTORY. Only static support resources are public.
+@routes.get(ROUTE + "/support/{asset:.+}")
+async def support_asset(request):
+    name = request.match_info["asset"]
+    root = Path(__file__).resolve().parent / "support" / "public"
+    parts = name.split("/")
+    if any(not part.isascii() or part.startswith(".") or
+           not part.replace("-", "").replace("_", "").replace(".", "").isalnum() for part in parts):
+        raise web.HTTPNotFound()
+    path = root.joinpath(*parts)
+    mime = {".mjs": "text/javascript", ".css": "text/css", ".json": "application/json",
+            ".txt": "text/plain", ".wasm": "application/wasm", ".bin": "application/octet-stream"}
+    try:
+        if path.suffix not in mime or path.resolve(strict=True) != path or not path.is_file():
+            raise web.HTTPNotFound()
+    except (OSError, RuntimeError):
+        raise web.HTTPNotFound()
+    return web.FileResponse(path, headers={"Content-Type": mime[path.suffix], "Cache-Control": "no-store",
+                                          "X-Content-Type-Options": "nosniff"})
+
+
+@routes.post(ROUTE + "/support-memos")
+async def memo_action(request):
+    return await _local_library_action(request, memo=True)
+
+
+@routes.post(ROUTE + "/style-library")
+async def style_library_action(request):
+    return await _local_library_action(request, memo=False)
+
+
+async def _local_library_action(request, *, memo):
+    # Native paths and prompt contents are private to this local ComfyUI profile.
+    if not local_folder_request(request) or request.content_type != "application/json":
+        raise web.HTTPForbidden()
+    try:
+        buf = bytearray()
+        async for chunk in request.content.iter_chunked(65536):
+            if len(buf) + len(chunk) > style_library.LIMIT:
+                raise style_library.StyleError(436)
+            buf.extend(chunk)
+        data = json.loads(buf)
+        if not isinstance(data, dict):
+            raise style_library.StyleError(436)
+        users = getattr(PromptServer.instance, "user_manager", None)
+        base = Path(folder_paths.get_user_directory()).absolute()
+        if users is not None:
+            profile = users.get_request_user_filepath(request, None, create_dir=False)
+        elif request.headers.get("comfy-user", "default") == "default":
+            profile = base / "default"
+        else:
+            profile = None
+        if not profile:
+            raise style_library.StyleError(437)
+        if memo:
+            from .support import memos
+            store = memos.Memos(base, profile)
+        else:
+            store = style_library.Library(base, profile)
+        selected = suggested = None
+        if data.get("action") == "userSave" or (not memo and data.get("action") == "choose"):
+            if not PICKER_LOCK.acquire(blocking=False):
+                raise style_library.StyleError(441)
+            try:
+                title = data.get("title")
+                if not isinstance(title, str) or len(title)>96 or not title.isprintable():
+                    title = "Visual Finisher"
+                start = await asyncio.to_thread(store.start)
+                if data["action"] == "userSave":
+                    suggested = await asyncio.to_thread(memos.suggested_name if memo else style_library.next_file, start, True)
+                selected = await asyncio.to_thread(choose_directory, "Visual Finisher · " + title, start, suggested)
+            finally:
+                PICKER_LOCK.release()
+        result = await asyncio.to_thread(store.run, data, selected, suggested)
+    except style_library.StyleError as exc:
+        code = {436: 448, 437: 450}.get(exc.code, exc.code) if memo else exc.code
+        result = {"problem": code}
+    except ImportError:
+        result = {"problem": 449}
+    except (OSError, ValueError, KeyError, RuntimeError, RecursionError):
+        result = {"problem": 441}
+    return web.json_response(result, headers={"Cache-Control":"no-store"})
+
+
 @routes.get(ROUTE + "/preview-options")
 async def get_preview_options(_request):
     from comfy.cli_args import args
@@ -832,7 +1129,7 @@ class RestoreStudioAnchor:
 class RestoreStudioSamplingSteps:
     @classmethod
     def INPUT_TYPES(cls):
-        return {"required": {"steps": ("INT", {"default": 35, "min": 1, "max": 150})}}
+        return {"required": {"steps": ("INT", {"default": 47, "min": 1, "max": 150})}}
 
     RETURN_TYPES = ("INT",)
     RETURN_NAMES = ("steps",)
@@ -885,6 +1182,51 @@ class RestoreStudioModelStage(Stage):
 class RestoreStudioTextStage(Stage):
     RETURN_TYPES = ("STRING",)
     GROUPS = ("dynamic",)
+
+
+class RestoreStudioDetailPrompt:
+    @classmethod
+    def INPUT_TYPES(cls):
+        text = ("STRING", {"multiline": True, "default": "", "dynamicPrompts": False})
+        return {"required": {"clip": ("CLIP",), "positive": ("CONDITIONING",),
+                             "negative": ("CONDITIONING",), "positive_text": text, "negative_text": text}}
+
+    RETURN_TYPES = ("CONDITIONING", "CONDITIONING")
+    RETURN_NAMES = ("positive", "negative")
+    FUNCTION = "encode"
+    CATEGORY = "Visual Finisher"
+
+    def encode(self, clip, positive, negative, positive_text, negative_text):
+        def one(text, original):
+            if not text.strip():
+                return original
+            return clip.encode_from_tokens_scheduled(clip.tokenize(text))
+        return one(positive_text, positive), one(negative_text, negative)
+
+
+class RestoreStudioDetailSwitch:
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required": {"enabled": ("BOOLEAN", {"default": False}),
+                             "on_false": ("IMAGE", {"lazy": True})},
+                "optional": {"on_true": ("IMAGE", {"lazy": True}), "mask": ("MASK", {"lazy": True})}}
+
+    RETURN_TYPES = ("IMAGE",)
+    FUNCTION = "select"
+    CATEGORY = "Visual Finisher"
+
+    def check_lazy_status(self, enabled, on_false=None, on_true=None, mask=None):
+        if not enabled:
+            return [] if on_false is not None else ["on_false"]
+        return [name for name, value in (("on_true", on_true), ("mask", mask)) if value is None]
+
+    def select(self, enabled, on_false=None, on_true=None, mask=None):
+        value = on_true if enabled else on_false
+        if value is None:
+            raise ValueError("Connect the selected detailer image path")
+        if enabled and mask is not None:
+            return {"ui": {"vf_mask": [bool(mask.any().item())]}, "result": (value,)}
+        return (value,)
 
 
 class RestoreStudioSource:
@@ -1008,8 +1350,11 @@ class RestoreStudioTemporaryResult:
 NODE_CLASS_MAPPINGS = {node.__name__: node for node in (
     RestoreStudioAnchor, RestoreStudioImageStage, RestoreStudioModelStage, RestoreStudioTextStage,
     RestoreStudioSamplingSteps, RestoreStudioSource, RestoreStudioTemporaryResult,
+    RestoreStudioDetailPrompt, RestoreStudioDetailSwitch,
 )}
 NODE_DISPLAY_NAME_MAPPINGS = {
+    "RestoreStudioDetailPrompt": "Visual Finisher · Detail Prompts",
+    "RestoreStudioDetailSwitch": "Visual Finisher · Detail Switch",
     "RestoreStudioAnchor": "Visual Finisher · Base Image",
     "RestoreStudioSamplingSteps": "Visual Finisher · Sampling Steps",
     "RestoreStudioImageStage": "Visual Finisher · Image Stage",

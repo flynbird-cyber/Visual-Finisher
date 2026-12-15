@@ -1,0 +1,41 @@
+O Visual Finisher mantém as ferramentas perto da prévia para você se concentrar na imagem. Ajuste as opções e confira o resultado sem precisar alternar entre os nós.
+
+## Início rápido
+
+Abra o fluxo Advanced incluído. Em “Checkpoint”, escolha um modelo SDXL instalado. Deixe Hires fix desativado, escolha um exemplo em “Estilo” e clique em “Gerar imagens”. Veja o resultado em “Último lote”.
+
+O novo fluxo Advanced começa com “Supercarro 00 - Original”. Escolha um estilo de 00 a 05. Desative o ADetailer temporariamente para comparar 04 e 02 antes do retoque fotorrealista.
+
+✦ Iniciar pós-processamento
+
+Selecione uma imagem. “Hires automático” inclui o Hires fix apenas desta vez. “Personalizado” aplica as etapas marcadas. Compare “Antes” e “Depois” e use “Salvar como…” para guardar uma cópia. Você também pode clicar com o botão direito na imagem e selecionar “Salvar como…” no menu.
+
+## Editar prompts · Estilo
+
+Descreva à esquerda o que deseja ver e à direita o que quer evitar. Clique em “Aplicar” ou pressione Ctrl+Enter. Na tela de nós, Ctrl+Z desfaz a última aplicação. Esc mantém o rascunho e “Cancelar” descarta as alterações.
+
+No fluxo avançado, digitar ou colar texto em um prompt padrão na tela desativa os prompts dinâmicos apenas para o campo editado, positivo ou negativo. Gere uma imagem para ver o resultado. Ative a opção novamente para reutilizar o texto dinâmico anterior.
+
+“＋ Adicionar estilo” adiciona os dois textos à coleção aberta. “Arquivos de estilos” permite trocar de coleção. Para salvar o par separadamente, escolha “Pasta padrão” ou “Pasta do usuário”.
+
+## Ajustes de geração
+
+Ajuste as dimensões com “Largura” e “Altura”. “Número de lotes” define o número de execuções e “Tamanho do lote” as imagens por execução. Para comparar ajustes, desative “Semente aleatória” e use a mesma semente. “■ Parar execução atual” interrompe a execução atual. “■ Parar todo o lote” também cancela o restante do lote.
+
+O amostrador e o agendador se aplicam à geração base e ao Hires fix, mesmo quando o Hires fix está desativado. Ajuste cada um dos oito detalhadores separadamente na tela de nós. Os valores iniciais em todos os casos são Euler a (euler_ancestral) e Karras (karras).
+
+## Pós-processamento · Detalhador
+
+Hires fix amplia a imagem. Quanto maior o valor de “Redução de ruído”, mais a imagem pode mudar. Ative ADetailer, escolha um número, confira o detector e os textos e clique em “Aplicar”. As correções seguem a ordem numérica. Se houver um aviso de memória, reduza a resolução ou o tamanho do lote.
+
+## Galeria · Armazenamento de resultados
+
+Use “Escolher pasta de origem…” e depois “Restaurar imagens” para recuperar imagens salvas. Para imagens da tela de nós, use “Carregar imagens geradas”. “Ampliar” amplia a visualização e “Ajustar à janela” mostra a imagem inteira. Use “Escolher pasta de resultados…” para manter os resultados do pós-processamento. Arquivos temporários podem desaparecer ao reiniciar.
+
+## Memo · Aviso
+
+Clique em Memo à esquerda para anotar configurações, textos ou ideias. O rascunho fica neste navegador. Em “Salvar arquivo”, aceite Memo001.txt ou digite outro nome. “Pasta do usuário” sugere UserMemo001.txt. “Abrir arquivo” abre arquivos de texto UTF-8.
+
+Arraste a barra de título para mover a janela ou o canto inferior direito para redimensioná-la. Os avisos ficam visíveis até você clicar em ×. Para mudar de idioma, procure Language ao lado do globo.
+
+Uma interrupção normal aparece apenas na barra de status. A janela de avisos mostra a mensagem de erro original do ComfyUI.

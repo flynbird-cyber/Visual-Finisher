@@ -1,0 +1,59 @@
+Visual Finisher keeps the image at the center of your work. The controls you use most sit beside the preview so you can adjust settings and judge the results without moving between nodes.
+
+## Quick start
+
+Open the included Advanced workflow. Under Checkpoint, select an installed SDXL model. Leave Hires fix off, pick an example under Style and click Generate Images. Find the images in Latest Batch.
+
+The new Advanced workflow starts with Supercar 00 - Original. Choose any style from 00 to 05. To compare 04 Anime and 02 Watercolor before photorealistic refinement, temporarily turn off ADetailer.
+
+✦ Run Post-Processing
+
+Select one image. Click Auto Hires to include Hires fix for this run only, or Custom to use the checked stages exactly as shown. Compare Before and After. Use Save as… to keep a copy. You can also right-click the image and choose “Save as…” from the menu.
+
+## Edit Prompts
+
+Describe what you want on the left and what to avoid on the right. Click Apply or press Ctrl+Enter to send your edits to the canvas. On the canvas, Ctrl+Z undoes the last application.
+
+In the Advanced workflow, typing or pasting into a standard prompt on the canvas turns off Dynamic Prompts for that side only. Click Generate Images to see the result. Turn the switch back on to reuse the saved dynamic text.
+
+Esc hides the editor and keeps the draft. Cancel discards your edits. Use Load file to bring in a saved pair. Use Save file or Ctrl+S to save the pair.
+
+## Style · Style files
+
+＋ Add style puts the current pair in the open collection. Use Style files to switch collections or rename a style. To edit a read-only CSV collection, save a JSON copy first.
+
+To save a pair as its own file, choose Default folder or User folder. Accept the suggested name or type your own. The default location is ComfyUI/user/default/Visual-Finisher/styles/.
+
+## Generation Settings
+
+Change Width and Height or swap them with the curved arrow. Steps controls the number of sampling steps. CFG controls how strongly the prompt guides the image. To compare a single change, turn off Random Seed and reuse the same seed.
+
+Batch Count sets the number of runs. Batch Size sets the images per run. Three runs of two produce six images. ■ Stop Current stops one run. ■ Stop Entire Batch also cancels the remaining work in this batch.
+
+Sampler and Scheduler apply to both base generation and Hires fix, even when Hires fix is off. Adjust each of the eight detailers separately on the canvas. All ten start with Euler a (euler_ancestral) and Karras (karras).
+
+## Post-Processing · Detailer
+
+Hires fix enlarges the image and redraws details. Scale sets the enlargement. Higher Denoise can change more of the original. Refiner uses a finishing model. You can enable FreeU V2 separately for generation and post-processing.
+
+Enable ADetailer and choose a numbered slot under Detailer. Check the detector model, edit the prompts, then click Apply. Enabled slots run in numerical order. The example starts with slots 1–4 enabled and 5–8 off. Make sure the required models are installed.
+
+Enable Live Preview and use Preview Stages to choose what to watch. If you see a memory warning, reduce the resolution, batch size or upscale factor. Actual memory use can differ from the estimate.
+
+## Image Gallery · Result Images
+
+For saved pictures, use Choose Source Folder…, set Images to Restore and click Restore Images. The default source is ComfyUI/output. Use Load Generated Images for images generated on the canvas.
+
+Choose a thumbnail and click View Larger. Use 1:1 to inspect actual pixels or Fit to Window to see the entire image. Drag to pan when zoomed in.
+
+## Result Storage
+
+Use Choose Results Folder… to keep post-processed images. Files saved with Use Temporary Folder may disappear after a restart. The workflow output node controls where newly generated images are stored.
+
+## Memo · Notice
+
+Click Memo on the left to paste settings, edit prompt text or collect ideas. The draft stays in this browser and does not change your workflow. Save important notes to a file before clearing browser data.
+
+Choose Save file. Accept Memo001.txt or enter a name in ComfyUI/user/default/Visual-Finisher/memos/. Choose User folder for another location and a name starting at UserMemo001.txt. Load file reads UTF-8 text. Save edited notes under a new name to keep both versions.
+
+Drag the title bar to move a window. Drag the lower right corner to resize it. Notices stay until you click ×. A normal stop appears only in the status line. The notice window shows the original error message from ComfyUI. To change languages, look for Language beside the globe.

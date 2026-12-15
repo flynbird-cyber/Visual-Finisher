@@ -1,0 +1,16 @@
+[project]
+name = "visual-finisher"
+version = "3.21.0"
+description = "Generate batches, restore saved images and post-process selected results in ComfyUI."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Taesoo Hong" }]
+# ComfyUI supplies the runtime. Optional nodes and models are installed separately.
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/flynbird-cyber/Visual-Finisher"
+
+[tool.comfy]
+DisplayName = "Visual Finisher"
+# Set PublisherId to the verified publisher ID before a separate Registry submission.

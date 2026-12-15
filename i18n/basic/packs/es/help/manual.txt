@@ -1,0 +1,41 @@
+Visual Finisher reúne los controles junto a la vista previa para que puedas concentrarte en la imagen. Ajusta cada opción y observa el resultado sin pasar de un nodo a otro.
+
+## Inicio rápido
+
+Abre el flujo Advanced incluido. En «Punto de control», elige un modelo SDXL instalado. Deja Hires fix desactivado, elige un ejemplo en «Estilo» y pulsa «Generar imágenes». Verás el resultado en «Último lote».
+
+El nuevo flujo Advanced empieza con «Superdeportivo 00 - Original». Elige un estilo del 00 al 05. Desactiva ADetailer temporalmente para comparar 04 y 02 antes del retoque fotorrealista.
+
+✦ Iniciar posprocesamiento
+
+Elige una imagen. «Hires automático» incluye Hires fix solo esta vez. «Personalizado» aplica las etapas marcadas. Compara «Antes» y «Después». Usa «Guardar como…» para guardar una copia. También puedes hacer clic con el botón derecho en la imagen y elegir «Guardar como…» en el menú.
+
+## Editar prompts · Estilo
+
+Describe a la izquierda lo que quieres y a la derecha lo que deseas evitar. Pulsa «Aplicar» o Ctrl+Intro. En el lienzo, Ctrl+Z deshace la última aplicación. Esc conserva el borrador y «Cancelar» descarta los cambios.
+
+En el flujo avanzado, al escribir o pegar texto en el prompt positivo o negativo estándar del lienzo, se desactivan los prompts dinámicos solo para ese campo. Genera una imagen para ver el resultado. Vuelve a activar el interruptor para usar el texto dinámico que se conserva.
+
+«＋ Añadir estilo» añade ambos textos a la colección abierta. «Archivos de estilos» permite cambiar de colección. Para guardar el par por separado, elige «Carpeta predeterminada» o «Carpeta del usuario».
+
+## Ajustes de generación
+
+Ajusta las dimensiones con «Ancho» y «Alto». «Número de lotes» indica el número de ejecuciones y «Tamaño del lote» las imágenes por ejecución. Para comparar ajustes, desactiva «Semilla aleatoria» y usa la misma semilla. «■ Detener ejecución actual» detiene la ejecución actual. «■ Detener todo el lote» también cancela el resto del lote.
+
+El muestreador y el programador se aplican tanto a la generación base como a Hires fix, incluso si Hires fix está desactivado. Ajusta los ocho detalladores por separado en el lienzo. Los valores iniciales en todos los casos son Euler a (euler_ancestral) y Karras (karras).
+
+## Posprocesamiento · Detallador
+
+Hires fix amplía la imagen. Cuanto mayor sea «Reducción de ruido», más puede cambiar el original. Activa ADetailer, elige un número, revisa el modelo de detección y los textos y pulsa «Aplicar». Las correcciones se aplican por orden numérico. Si aparece un aviso de memoria, reduce la resolución o el tamaño del lote.
+
+## Galería · Almacenamiento de resultados
+
+Usa «Elegir carpeta de origen…» y después «Restaurar imágenes» para recuperar imágenes guardadas. Para las del lienzo usa «Cargar imágenes generadas». «Ampliar» amplía la vista y «Ajustar a la ventana» muestra la imagen completa. Usa «Elegir carpeta de resultados…» para conservar los resultados del posprocesamiento. Los archivos temporales pueden desaparecer al reiniciar.
+
+## Memo · Aviso
+
+Pulsa Memo a la izquierda para anotar ajustes, textos o ideas. El borrador se conserva en este navegador. Con «Guardar archivo» puedes aceptar Memo001.txt o escribir otro nombre. «Carpeta del usuario» propone UserMemo001.txt. «Abrir archivo» abre archivos de texto UTF-8.
+
+Arrastra la barra de título para mover la ventana y la esquina inferior derecha para cambiar su tamaño. Los avisos permanecen hasta que pulses ×. Cambia el idioma en Language, junto al globo.
+
+Las paradas normales solo se indican en la barra de estado. La ventana de avisos muestra el mensaje de error original de ComfyUI.

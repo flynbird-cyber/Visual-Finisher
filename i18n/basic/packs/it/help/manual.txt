@@ -1,0 +1,41 @@
+Visual Finisher riunisce gli strumenti accanto all’anteprima per aiutarti a concentrarti sull’immagine. Puoi regolare le impostazioni e valutare il risultato senza passare da un nodo all’altro.
+
+## Avvio rapido
+
+Apri il flusso Advanced incluso. In «Checkpoint» scegli un modello SDXL installato. Lascia Hires fix disattivato, scegli un esempio in «Stile» e fai clic su «Genera immagini». Trovi il risultato in «Ultimo lotto».
+
+Il nuovo flusso Advanced si apre con «Supercar 00 - Originale». Scegli uno stile da 00 a 05. Per confrontare 04 e 02 prima del ritocco fotorealistico, disattiva temporaneamente ADetailer.
+
+✦ Avvia post-elaborazione
+
+Seleziona un’immagine. «Hires automatico» include Hires fix solo per questa esecuzione. «Personalizzato» applica le fasi selezionate. Confronta «Prima» e «Dopo» e usa «Salva con nome…» per salvare una copia. Puoi anche fare clic con il tasto destro sull’immagine e scegliere «Salva con nome…» dal menu.
+
+## Modifica prompt · Stile
+
+A sinistra descrivi ciò che desideri, a destra ciò che vuoi evitare. Fai clic su «Applica» o premi Ctrl+Invio. Sull’area dei nodi, Ctrl+Z annulla l’ultima applicazione. Esc conserva la bozza, mentre «Annulla» scarta le modifiche.
+
+Nel flusso avanzato, se scrivi o incolli del testo in un prompt standard sul canvas, i prompt dinamici si disattivano solo per il campo modificato, positivo o negativo. Genera un’immagine per vedere il risultato. Riattiva l’interruttore per usare di nuovo il testo dinamico conservato.
+
+«＋ Aggiungi stile» aggiunge i due testi alla raccolta aperta. «File di stili» permette di cambiare raccolta. Per salvare la coppia separatamente, scegli «Cartella predefinita» o «Cartella utente».
+
+## Impostazioni generazione
+
+Regola le dimensioni con «Larghezza» e «Altezza». «Numero di lotti» indica il numero di esecuzioni e «Dimensione lotto» le immagini per esecuzione. Per confrontare le impostazioni, disattiva «Seme casuale» e usa lo stesso seme. «■ Ferma esecuzione corrente» interrompe l’esecuzione in corso. «■ Ferma intero lotto» annulla anche il resto del lotto.
+
+Il campionatore e il pianificatore si applicano sia alla generazione di base sia a Hires fix, anche quando Hires fix è disattivato. Regola separatamente gli otto nodi di dettaglio nell’area di lavoro. I valori iniziali per tutti sono Euler a (euler_ancestral) e Karras (karras).
+
+## Post-elaborazione · Rifinitore
+
+Hires fix ingrandisce l’immagine. Più alto è il valore di «Riduzione rumore», più l’immagine può cambiare. Attiva ADetailer, scegli un numero, controlla il modello di rilevamento e i testi, quindi fai clic su «Applica». Le correzioni seguono l’ordine numerico. Se compare un avviso sulla memoria, riduci la risoluzione o la dimensione del lotto.
+
+## Galleria · Archiviazione risultati
+
+Per recuperare le immagini salvate usa «Scegli cartella di origine…» e poi «Ripristina immagini». Per quelle generate nell’area dei nodi usa «Carica immagini generate». «Ingrandisci» ingrandisce la vista e «Adatta alla finestra» mostra l’intera immagine. Usa «Scegli cartella risultati…» per conservare i risultati della post-elaborazione. I file temporanei possono sparire al riavvio.
+
+## Memo · Avviso
+
+Fai clic su Memo a sinistra per annotare impostazioni, testi o idee. La bozza rimane in questo browser. Con «Salva file» accetta Memo001.txt o inserisci un altro nome. «Cartella utente» propone UserMemo001.txt. «Apri file» apre file di testo UTF-8.
+
+Trascina la barra del titolo per spostare la finestra o l’angolo inferiore destro per ridimensionarla. Gli avvisi restano visibili finché non fai clic su ×. Per cambiare lingua cerca Language accanto al globo.
+
+Un arresto normale viene indicato solo nella barra di stato. La finestra delle notifiche mostra il messaggio di errore originale di ComfyUI.

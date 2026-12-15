@@ -1,0 +1,41 @@
+Visual Finisher place vos outils près de l’aperçu pour vous laisser vous concentrer sur l’image. Ajustez les réglages et observez le résultat sans passer d’un nœud à l’autre.
+
+## Démarrage rapide
+
+Ouvrez le flux Advanced fourni. Dans « Point de contrôle », choisissez un modèle SDXL installé. Laissez Hires fix désactivé, choisissez un exemple dans « Style » et cliquez sur « Générer des images ». Le résultat apparaît dans « Dernier lot ».
+
+Le nouveau flux Advanced démarre sur « Supercar 00 - Original ». Choisissez un style de 00 à 05. Désactivez temporairement ADetailer pour comparer 04 et 02 avant la retouche photoréaliste.
+
+✦ Lancer le post-traitement
+
+Sélectionnez une image. « Hires auto » inclut Hires fix pour cette exécution uniquement. « Personnalisé » applique les étapes cochées. Comparez « Avant » et « Après », puis utilisez « Enregistrer sous… » pour conserver une copie. Vous pouvez aussi faire un clic droit sur l’image et choisir « Enregistrer sous… » dans le menu.
+
+## Éditer les invites · Style
+
+Décrivez à gauche ce que vous voulez et à droite ce que vous souhaitez éviter. Cliquez sur « Appliquer » ou appuyez sur Ctrl+Entrée. Sur le canevas, Ctrl+Z annule la dernière application. Échap conserve le brouillon, « Annuler » abandonne vos modifications.
+
+Dans le flux avancé, saisir ou coller du texte dans une invite standard sur le canevas désactive les invites dynamiques uniquement pour le champ modifié. Générez une image pour voir le résultat. Réactivez l’interrupteur pour retrouver le texte dynamique conservé.
+
+« ＋ Ajouter un style » ajoute les deux textes à la collection ouverte. « Fichiers de styles » permet de changer de collection. Pour enregistrer la paire séparément, choisissez « Dossier par défaut » ou « Dossier personnel ».
+
+## Réglages de génération
+
+Réglez les dimensions avec « Largeur » et « Hauteur ». « Nombre de lots » indique le nombre de cycles et « Taille du lot » le nombre d’images par cycle. Pour comparer deux réglages, désactivez « Graine aléatoire » et réutilisez la même graine. « ■ Arrêter le calcul en cours » arrête le cycle en cours. « ■ Arrêter tout le lot » annule aussi le reste du lot.
+
+Le choix de l’échantillonneur et du planificateur s’applique à la génération de base et à Hires fix, même si Hires fix est désactivé. Réglez les huit nœuds de détail séparément sur le canevas. Les valeurs initiales sont partout Euler a (euler_ancestral) et Karras (karras).
+
+## Post-traitement · Détailleur
+
+Hires fix agrandit l’image. Plus la valeur de « Débruitage » est élevée, plus l’image peut changer. Activez ADetailer, choisissez un numéro, vérifiez le modèle de détection et les textes, puis cliquez sur « Appliquer ». Les corrections s’appliquent dans l’ordre des numéros. En cas d’alerte mémoire, réduisez la résolution ou la taille du lot.
+
+## Galerie · Stockage des résultats
+
+Pour retrouver des images, utilisez « Choisir le dossier source… » puis « Restaurer les images ». Pour celles du canevas, utilisez « Charger les images générées ». « Agrandir » agrandit la vue et « Ajuster à la fenêtre » montre toute l’image. Choisissez « Choisir le dossier des résultats… » pour conserver les résultats du post-traitement. Les fichiers temporaires peuvent disparaître au redémarrage.
+
+## Memo · Notification
+
+Cliquez sur Memo à gauche pour noter vos idées, paramètres et textes. Le brouillon reste dans ce navigateur. Avec « Enregistrer », acceptez Memo001.txt ou saisissez un nom. « Dossier personnel » propose UserMemo001.txt. « Ouvrir un fichier » ouvre les fichiers texte UTF-8.
+
+Déplacez la fenêtre par sa barre de titre et redimensionnez-la par le coin inférieur droit. Les avis restent visibles jusqu’au clic sur ×. Pour changer de langue, repérez Language à côté du globe.
+
+Un arrêt normal est indiqué uniquement dans la barre d’état. La fenêtre de notification affiche le message d’erreur original de ComfyUI.

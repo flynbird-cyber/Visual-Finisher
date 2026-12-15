@@ -1,0 +1,41 @@
+Visual Finisher, görüntüye odaklanabilmeniz için sık kullanılan araçları önizlemenin yanına yerleştirir. Düğümler arasında geçiş yapmadan ayarları değiştirip sonucu görebilirsiniz.
+
+## Hızlı başlangıç
+
+Paketteki Advanced iş akışını açın. “Kontrol noktası” alanından kurulu bir SDXL modeli seçin. Hires fix kapalıyken “Stil” altında bir örnek seçip “Görüntü oluştur” düğmesine basın. Sonucu “Son grup” sekmesinde görebilirsiniz.
+
+Yeni Advanced iş akışı “Süper otomobil 00 - Özgün” ile başlar. 00 ile 05 arasında bir stil seçin. 04 ve 02 stillerini fotogerçekçi rötuştan önce karşılaştırmak için ADetailer’ı geçici olarak kapatın.
+
+✦ Son işlemeyi başlat
+
+Bir görüntü seçin. “Otomatik Hires” yalnızca bu işlem için Hires fix özelliğini açar. “Özel” yalnızca işaretli aşamaları uygular. “Önce” ile “Sonra” görünümlerini karşılaştırın. Bir kopyasını saklamak için “Farklı kaydet…” düğmesini kullanın. Görsele sağ tıklayıp menüden “Farklı kaydet…” seçeneğini de seçebilirsiniz.
+
+## İstemleri düzenle · Stil
+
+Solda görmek istediklerinizi, sağda kaçınmak istediklerinizi yazın. “Uygula” düğmesine veya Ctrl+Enter tuşlarına basın. Tuvalde Ctrl+Z son uygulamayı geri alır. Esc taslağı korur, “İptal” değişiklikleri siler.
+
+Gelişmiş iş akışında tuvaldeki standart bir isteme doğrudan yazdığınızda veya metin yapıştırdığınızda dinamik istem yalnızca düzenlediğiniz pozitif ya da negatif alan için kapanır. Sonucu görmek için bir görüntü oluşturun. Önceki dinamik metni kullanmak için anahtarı yeniden açın.
+
+“＋ Stil ekle” iki metni açık koleksiyona ekler. “Stil dosyaları” ile koleksiyon değiştirebilirsiniz. Metin çiftini ayrı kaydetmek için “Varsayılan klasör” veya “Kullanıcı klasörü” seçeneğini kullanın.
+
+## Üretim ayarları
+
+“Genişlik” ve “Yükseklik” ile boyutları ayarlayın. “Grup sayısı” çalışma sayısını, “Grup boyutu” ise her çalışmada üretilecek görüntü sayısını belirler. Karşılaştırma için “Rastgele tohum” seçeneğini kapatıp aynı tohumu kullanın. “■ Geçerli işlemi durdur” geçerli çalışmayı durdurur. “■ Tüm grubu durdur” kalan işleri de iptal eder.
+
+Örnekleyici ve zamanlayıcı seçimleri hem temel üretim hem de Hires fix için geçerlidir. Hires fix kapalıyken de ayarlar güncellenir ve anahtar kapalı kalır. Sekiz detaylandırıcıyı tuvalde ayrı ayrı ayarlayın. Hepsinin varsayılan değerleri Euler a (euler_ancestral) ve Karras (karras) olur.
+
+## Son işleme · Ayrıntılandırıcı
+
+Hires fix görüntüyü büyütür. “Gürültü giderme” değeri arttıkça görüntü aslına göre daha fazla değişebilir. ADetailer özelliğini açın, bir numara seçin, algılama modelini ve metinleri kontrol edip “Uygula” düğmesine basın. Düzeltmeler numara sırasıyla uygulanır. Bellek uyarısı alırsanız çözünürlüğü veya parti boyutunu azaltın.
+
+## Galeri · Sonuç depolama
+
+Kayıtlı görüntüler için önce “Kaynak klasörü seç…”, sonra “Görüntüleri geri yükle” düğmesine basın. Tuvalde üretilen görüntüler için “Üretilen görüntüleri yükle” düğmesini kullanın. “Büyüt” görünümü büyütür, “Pencereye sığdır” görüntünün tamamını gösterir. Son işlem sonuçlarını saklamak için “Sonuç klasörünü seç…” düğmesini kullanın. Geçici dosyalar yeniden başlatıldığında silinebilir.
+
+## Memo · Bildirim
+
+Ayarları, istemleri ve fikirleri kaydetmek için soldaki Memo düğmesine basın. Taslak bu tarayıcıda kalır. “Dosyaya kaydet” ile Memo001.txt adını kabul edin veya yeni bir ad yazın. “Kullanıcı klasörü” için UserMemo001.txt önerilir. “Dosya aç” UTF-8 metin dosyalarını açar.
+
+Pencereyi başlık çubuğundan sürükleyin, boyutunu sağ alt köşeden değiştirin. Bildirimler × düğmesine basana kadar kalır. Dil seçmek için dünya simgesinin yanındaki Language alanını kullanın.
+
+Normal durdurma sonucu yalnızca durum çubuğunda görünür. Bildirim penceresinde ComfyUI tarafından gönderilen hata mesajının özgün metni gösterilir.
