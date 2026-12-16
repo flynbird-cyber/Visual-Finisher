@@ -6,6 +6,8 @@
 
 Primeira versão 2026-12-03 · Revisão 2026-12-16 (KST)
 
+> **v3.21 · Patch 1** — Ao renomear uma cópia em «Salvar como», a extensão original é preservada. Se você salvou um PNG como `02`, pressione F2 no Windows e renomeie o arquivo para `02.png`.
+
 Escolha uma imagem salva, aplique só as correções necessárias e compare o resultado com o original. O novo painel reúne prompts, geração e pós-processamento ao lado da prévia.
 
 https://github.com/user-attachments/assets/6a81684e-4b92-4b56-abfb-cb94591ccc99
@@ -82,7 +84,7 @@ Em Nodes 2.0, voltar à grade limpa a seleção. Abra a imagem e aguarde o carre
 
 ## Instalação · Atualização
 
-Salve seus fluxos de trabalho e os resultados temporários que deseja guardar. Feche o ComfyUI. Baixe `Visual_Finisher_v3.21.zip` em [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases) e extraia a pasta `Visual-Finisher` inteira em `ComfyUI/custom_nodes`. Confira se o arquivo abaixo está no lugar, reinicie o ComfyUI e pressione **Ctrl+F5** no navegador.
+Salve seus fluxos de trabalho e os resultados temporários que deseja guardar. Feche o ComfyUI. Baixe `Visual_Finisher_v3.21_Patch1.zip` em [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases) e extraia a pasta `Visual-Finisher` inteira em `ComfyUI/custom_nodes`. Confira se o arquivo abaixo está no lugar, reinicie o ComfyUI e pressione **Ctrl+F5** no navegador.
 
 `ComfyUI/custom_nodes/Visual-Finisher/__init__.py`
 

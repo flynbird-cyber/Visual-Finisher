@@ -6,6 +6,8 @@
 
 初公開 2026-12-03 · 改訂 2026-12-16 (KST)
 
+> **v3.21 · Patch 1** — 「名前を付けて保存」でファイル名を変更しても、元の拡張子が維持されます。以前 `02` として保存した PNG は、Windows で F2 を押して `02.png` に変更してください。
+
 保存した 1 枚を選んで必要な補正だけを加え、原本と見比べられます。プレビューの横でプロンプト編集から生成、後処理まで行えます。
 
 https://github.com/user-attachments/assets/6a81684e-4b92-4b56-abfb-cb94591ccc99
@@ -82,7 +84,7 @@ Nodes 2.0 で一覧に戻ると選択が解除されます。画像を開いて�
 
 ## インストール · 更新方法
 
-ワークフローと必要な一時保存画像を保存し、ComfyUI を終了します。[GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases) から `Visual_Finisher_v3.21.zip` をダウンロードし、展開した `Visual-Finisher` フォルダーを丸ごと `ComfyUI/custom_nodes` に入れます。下記のファイルがあることを確認し、ComfyUI を再起動してブラウザーで **Ctrl+F5** を押します。
+ワークフローと必要な一時保存画像を保存し、ComfyUI を終了します。[GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases) から `Visual_Finisher_v3.21_Patch1.zip` をダウンロードし、展開した `Visual-Finisher` フォルダーを丸ごと `ComfyUI/custom_nodes` に入れます。下記のファイルがあることを確認し、ComfyUI を再起動してブラウザーで **Ctrl+F5** を押します。
 
 `ComfyUI/custom_nodes/Visual-Finisher/__init__.py`
 

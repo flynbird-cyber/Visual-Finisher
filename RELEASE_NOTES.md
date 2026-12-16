@@ -6,6 +6,8 @@
 
 First published 2026-12-03 · Revised 2026-12-16 (KST)
 
+> **v3.21 · Patch 1** — Save as now keeps the original image extension when you rename a copy. If a PNG was previously saved as `02`, press F2 in Windows and rename it to `02.png`.
+
 Pick a saved image, run only the corrections you need and compare the result with the original. The new panel brings prompts, generation and post-processing together beside the preview.
 
 https://github.com/user-attachments/assets/6a81684e-4b92-4b56-abfb-cb94591ccc99
@@ -82,7 +84,7 @@ In Nodes 2.0, returning to the grid clears the last selection. Open the image an
 
 ## Installation · Update
 
-Save your workflows and any temporary results you want to keep. Close ComfyUI. Download `Visual_Finisher_v3.21.zip` from [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases) and extract the whole `Visual-Finisher` folder into `ComfyUI/custom_nodes`. Check that the following file is in place, then restart ComfyUI and press **Ctrl+F5** in the browser.
+Save your workflows and any temporary results you want to keep. Close ComfyUI. Download `Visual_Finisher_v3.21_Patch1.zip` from [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases) and extract the whole `Visual-Finisher` folder into `ComfyUI/custom_nodes`. Check that the following file is in place, then restart ComfyUI and press **Ctrl+F5** in the browser.
 
 `ComfyUI/custom_nodes/Visual-Finisher/__init__.py`
 

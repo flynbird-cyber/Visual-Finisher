@@ -6,6 +6,8 @@
 
 Première publication 2026-12-03 · Mise à jour du guide 2026-12-16 (KST)
 
+> **v3.21 · Patch 1** — « Enregistrer sous » conserve désormais l’extension de l’image d’origine. Si vous avez enregistré un PNG sous le nom `02`, appuyez sur F2 dans Windows et renommez-le `02.png`.
+
 Choisissez une image enregistrée, appliquez les corrections voulues et comparez avec l’original. L’édition des invites, la génération et le post-traitement sont accessibles à côté de l’aperçu.
 
 https://github.com/user-attachments/assets/6a81684e-4b92-4b56-abfb-cb94591ccc99
@@ -82,7 +84,7 @@ Dans Nodes 2.0, le retour à la grille efface la sélection. Ouvrez l’image et
 
 ## Installation · Mise à jour
 
-Enregistrez vos flux de travail et les résultats temporaires à conserver. Fermez ComfyUI. Téléchargez `Visual_Finisher_v3.21.zip` sur [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases), décompressez l’archive et placez le dossier `Visual-Finisher` entier dans `ComfyUI/custom_nodes`. Vérifiez la présence du fichier ci-dessous. Relancez ComfyUI et appuyez sur **Ctrl+F5** dans le navigateur.
+Enregistrez vos flux de travail et les résultats temporaires à conserver. Fermez ComfyUI. Téléchargez `Visual_Finisher_v3.21_Patch1.zip` sur [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases), décompressez l’archive et placez le dossier `Visual-Finisher` entier dans `ComfyUI/custom_nodes`. Vérifiez la présence du fichier ci-dessous. Relancez ComfyUI et appuyez sur **Ctrl+F5** dans le navigateur.
 
 `ComfyUI/custom_nodes/Visual-Finisher/__init__.py`
 

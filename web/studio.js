@@ -5847,20 +5847,47 @@ async function imageResponse(file) {
   return response;
 }
 
+// Save the original bytes. Restrict the native picker and independently check
+// its result: a typed filename can override the filter on some platforms.
+const imageSaveTypes = Object.freeze({
+  ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp",
+});
+function imageSaveOptions(filename) {
+  const ext = /\.(?:png|jpe?g|webp)$/i.exec(filename)?.[0].toLowerCase();
+  if (!ext) throw new Error(t(177));
+  return {
+    id: "restore-studio", suggestedName: filename, excludeAcceptAllOption: true,
+    types: [{ description: ext.slice(1).toUpperCase(), accept: { [imageSaveTypes[ext]]: [ext] } }],
+  };
+}
+
 async function saveImage() {
   const file = displayedFile();
   if (!file || job) return;
-  if (window.showSaveFilePicker) {
+  const options = imageSaveOptions(file.filename);
+  if (typeof window.showSaveFilePicker === "function") {
+    let handle;
     try {
-      const handle = await window.showSaveFilePicker({ id: "restore-studio", suggestedName: file.filename });
+      handle = await window.showSaveFilePicker(options);
+    } catch (error) {
+      if (error.name === "AbortError") return;
+      if (error.name !== "SecurityError") throw error;
+    }
+    if (handle) {
+      const ext = file.filename.slice(file.filename.lastIndexOf(".")).toLowerCase();
+      const name = handle.name || "";
+      const stem = name.slice(0, -ext.length);
+      if (!stem.trim() || !name.toLowerCase().endsWith(ext) ||
+          (/\.(?:png|jpe?g|webp)$/i.test(stem) && name !== file.filename)) {
+        const base = name.replace(/(?:\.(?:png|jpe?g|webp))+$/i, "").replace(/[. ]+$/, "");
+        showStatus(t(3) + " · " + (name || "…") + " → " + (base ? base + ext : file.filename), true);
+        return;
+      }
       const response = await imageResponse(file);
       const target = await handle.createWritable();
       await response.body.pipeTo(target);
       showStatus(t(178));
       return;
-    } catch (error) {
-      if (error.name === "AbortError") return;
-      if (error.name !== "SecurityError") throw error;
     }
   }
   const url = URL.createObjectURL(await (await imageResponse(file)).blob());
@@ -6098,7 +6125,7 @@ function makeInterface() {
   const brand = element("div", { className: "rs-brand" },
     element("div", { className: "rs-brand-line" },
       element("h1", { id: "rs-title" }, "Visual Finisher",
-        element("span", { className: "rs-version", text: `v${VERSION}` })), credits),
+        element("span", { className: "rs-version", title: `Visual Finisher v${VERSION} · Patch 1`, text: `v${VERSION}` })), credits),
     element("div", { className: "vf-languages" }, vfLanguageLabel(), ui.vfSelectors.basic, ui.vfSelectors.extra, ui.vfThanks),
     ui.zoomHint);
   ui.header = element("header", { className: "rs-header" }, element("div",{className:"vf-status-area"},ui.status,ui.vfCanvas), brand, ui.close);

@@ -6,6 +6,8 @@
 
 首次發布 2026-12-03 · 修訂日期 2026-12-16 (KST)
 
+> **v3.21 · Patch 1** — 使用「另存新檔」變更檔名時會保留原圖的副檔名。如果先前將 PNG 存成 `02`，請在 Windows 中按 F2，將檔名改為 `02.png`。
+
 選取已儲存的影像，只做需要的修復，再與原圖比較。編輯提示詞、產生影像和後處理都能在預覽圖旁完成。
 
 https://github.com/user-attachments/assets/6a81684e-4b92-4b56-abfb-cb94591ccc99
@@ -82,7 +84,7 @@ ZIP 內含一個 Advanced 工作流程，模型需另行準備。預設開啟基
 
 ## 安裝 · 更新
 
-儲存工作流程和需要保留的暫存成果，關閉 ComfyUI。從 [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases) 下載 `Visual_Finisher_v3.21.zip`，解壓縮後將整個 `Visual-Finisher` 資料夾放入 `ComfyUI/custom_nodes`。確認下方路徑中有這個檔案，重新啟動 ComfyUI，並在瀏覽器中按 **Ctrl+F5**。
+儲存工作流程和需要保留的暫存成果，關閉 ComfyUI。從 [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases) 下載 `Visual_Finisher_v3.21_Patch1.zip`，解壓縮後將整個 `Visual-Finisher` 資料夾放入 `ComfyUI/custom_nodes`。確認下方路徑中有這個檔案，重新啟動 ComfyUI，並在瀏覽器中按 **Ctrl+F5**。
 
 `ComfyUI/custom_nodes/Visual-Finisher/__init__.py`
 

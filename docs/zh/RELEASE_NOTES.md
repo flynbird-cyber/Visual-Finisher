@@ -6,6 +6,8 @@
 
 首次发布 2026-12-03 · 修订日期 2026-12-16 (KST)
 
+> **v3.21 · Patch 1** — 使用“另存为”更改文件名时会保留原图的扩展名。如果之前将 PNG 存为 `02`，请在 Windows 中按 F2，将其重命名为 `02.png`。
+
 选择已保存的图像，只做需要的修复，然后与原图对比。提示词编辑、生成和后处理都可以在预览图旁完成。
 
 https://github.com/user-attachments/assets/6a81684e-4b92-4b56-abfb-cb94591ccc99
@@ -82,7 +84,7 @@ ZIP 内含一个 Advanced 工作流，模型需单独准备。默认开启基础
 
 ## 安装 · 更新
 
-保存工作流和需要保留的临时结果，关闭 ComfyUI。从 [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases) 下载 `Visual_Finisher_v3.21.zip`，解压后将整个 `Visual-Finisher` 文件夹放入 `ComfyUI/custom_nodes`。确认下方路径中存在该文件，然后重启 ComfyUI，在浏览器中按 **Ctrl+F5**。
+保存工作流和需要保留的临时结果，关闭 ComfyUI。从 [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases) 下载 `Visual_Finisher_v3.21_Patch1.zip`，解压后将整个 `Visual-Finisher` 文件夹放入 `ComfyUI/custom_nodes`。确认下方路径中存在该文件，然后重启 ComfyUI，在浏览器中按 **Ctrl+F5**。
 
 `ComfyUI/custom_nodes/Visual-Finisher/__init__.py`
 

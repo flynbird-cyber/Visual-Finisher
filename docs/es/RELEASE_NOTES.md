@@ -6,6 +6,8 @@
 
 Primera publicación 2026-12-03 · Última revisión 2026-12-16 (KST)
 
+> **v3.21 · Patch 1** — «Guardar como» ahora conserva la extensión original de la imagen al cambiar el nombre. Si guardaste un PNG como `02`, pulsa F2 en Windows y cambia el nombre a `02.png`.
+
 Elige una imagen guardada, aplica solo las correcciones que necesites y compara el resultado con el original. Puedes editar prompts, generar imágenes y posprocesarlas junto a la vista previa.
 
 https://github.com/user-attachments/assets/6a81684e-4b92-4b56-abfb-cb94591ccc99
@@ -82,7 +84,7 @@ Al volver a la cuadrícula en Nodes 2.0 se borra la selección anterior. Abre un
 
 ## Instalación · Actualización
 
-Guarda los flujos y resultados temporales que quieras conservar. Cierra ComfyUI. Descarga `Visual_Finisher_v3.21.zip` desde [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases) y extrae la carpeta `Visual-Finisher` completa en `ComfyUI/custom_nodes`. Comprueba que existe el archivo indicado debajo. Reinicia ComfyUI y pulsa **Ctrl+F5** en el navegador.
+Guarda los flujos y resultados temporales que quieras conservar. Cierra ComfyUI. Descarga `Visual_Finisher_v3.21_Patch1.zip` desde [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases) y extrae la carpeta `Visual-Finisher` completa en `ComfyUI/custom_nodes`. Comprueba que existe el archivo indicado debajo. Reinicia ComfyUI y pulsa **Ctrl+F5** en el navegador.
 
 `ComfyUI/custom_nodes/Visual-Finisher/__init__.py`
 

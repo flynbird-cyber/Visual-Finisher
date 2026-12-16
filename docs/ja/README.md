@@ -20,7 +20,7 @@ https://github.com/user-attachments/assets/6a81684e-4b92-4b56-abfb-cb94591ccc99
 
 ## インストール
 
-ワークフローと必要な一時保存画像を保存し、ComfyUI を終了します。[GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases) から `Visual_Finisher_v3.21.zip` をダウンロードし、展開した `Visual-Finisher` フォルダーを丸ごと `ComfyUI/custom_nodes` に入れます。下記のファイルがあることを確認し、ComfyUI を再起動してブラウザーで **Ctrl+F5** を押します。
+ワークフローと必要な一時保存画像を保存し、ComfyUI を終了します。[GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases) から `Visual_Finisher_v3.21_Patch1.zip` をダウンロードし、展開した `Visual-Finisher` フォルダーを丸ごと `ComfyUI/custom_nodes` に入れます。下記のファイルがあることを確認し、ComfyUI を再起動してブラウザーで **Ctrl+F5** を押します。
 
 `ComfyUI/custom_nodes/Visual-Finisher/__init__.py`
 

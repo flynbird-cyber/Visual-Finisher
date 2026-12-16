@@ -20,7 +20,7 @@ Videoda ve ekran görüntülerinde görünen **v3.15.11**, son testler ve hata a
 
 ## Kurulum
 
-İş akışlarınızı ve saklamak istediğiniz geçici sonuçları kaydedin. ComfyUI uygulamasını kapatın. [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases) sayfasından `Visual_Finisher_v3.21.zip` dosyasını indirin ve `Visual-Finisher` klasörünün tamamını `ComfyUI/custom_nodes` içine çıkarın. Aşağıdaki dosyanın yerinde olduğunu denetleyin. ComfyUI uygulamasını yeniden başlatıp tarayıcıda **Ctrl+F5** tuşlarına basın.
+İş akışlarınızı ve saklamak istediğiniz geçici sonuçları kaydedin. ComfyUI uygulamasını kapatın. [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases) sayfasından `Visual_Finisher_v3.21_Patch1.zip` dosyasını indirin ve `Visual-Finisher` klasörünün tamamını `ComfyUI/custom_nodes` içine çıkarın. Aşağıdaki dosyanın yerinde olduğunu denetleyin. ComfyUI uygulamasını yeniden başlatıp tarayıcıda **Ctrl+F5** tuşlarına basın.
 
 `ComfyUI/custom_nodes/Visual-Finisher/__init__.py`
 

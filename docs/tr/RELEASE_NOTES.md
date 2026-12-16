@@ -6,6 +6,8 @@
 
 İlk sürüm 2026-12-03 · Son düzenleme 2026-12-16 (KST)
 
+> **v3.21 · Patch 1** — “Farklı kaydet” ile adı değiştirilen görüntünün özgün uzantısı artık korunur. Daha önce `02` adıyla kaydettiğiniz PNG dosyasını Windows’ta F2 tuşuna basarak `02.png` olarak yeniden adlandırın.
+
 Kayıtlı bir görüntü seçin, yalnızca istediğiniz düzeltmeleri uygulayın ve sonucu özgün görüntüyle karşılaştırın. Yeni panel istemleri, üretimi ve son işlemeyi önizlemenin yanında toplar.
 
 https://github.com/user-attachments/assets/6a81684e-4b92-4b56-abfb-cb94591ccc99
@@ -82,7 +84,7 @@ Nodes 2.0 içinde küçük resimlere dönmek seçimi temizler. **Original** veya
 
 ## Kurulum · Güncelleme
 
-İş akışlarınızı ve saklamak istediğiniz geçici sonuçları kaydedin. ComfyUI uygulamasını kapatın. [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases) sayfasından `Visual_Finisher_v3.21.zip` dosyasını indirin ve `Visual-Finisher` klasörünün tamamını `ComfyUI/custom_nodes` içine çıkarın. Aşağıdaki dosyanın yerinde olduğunu denetleyin. ComfyUI uygulamasını yeniden başlatıp tarayıcıda **Ctrl+F5** tuşlarına basın.
+İş akışlarınızı ve saklamak istediğiniz geçici sonuçları kaydedin. ComfyUI uygulamasını kapatın. [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases) sayfasından `Visual_Finisher_v3.21_Patch1.zip` dosyasını indirin ve `Visual-Finisher` klasörünün tamamını `ComfyUI/custom_nodes` içine çıkarın. Aşağıdaki dosyanın yerinde olduğunu denetleyin. ComfyUI uygulamasını yeniden başlatıp tarayıcıda **Ctrl+F5** tuşlarına basın.
 
 `ComfyUI/custom_nodes/Visual-Finisher/__init__.py`
 

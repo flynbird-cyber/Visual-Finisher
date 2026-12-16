@@ -16,7 +16,7 @@
 
 ## 빠른 시작
 
-1. **설치** — 워크플로우와 보관할 임시 결과를 저장하고 ComfyUI를 종료합니다. [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases)에서 받은 `Visual_Finisher_v3.21.zip`을 풀고 `Visual-Finisher` 폴더를 `ComfyUI/custom_nodes`에 넣습니다. Git 설치 방법은 아래에 있습니다. 두 방법 중 하나만 사용하세요.
+1. **설치** — 워크플로우와 보관할 임시 결과를 저장하고 ComfyUI를 종료합니다. [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases)에서 받은 `Visual_Finisher_v3.21_Patch1.zip`을 풀고 `Visual-Finisher` 폴더를 `ComfyUI/custom_nodes`에 넣습니다. Git 설치 방법은 아래에 있습니다. 두 방법 중 하나만 사용하세요.
 2. **설치 위치 확인** — `ComfyUI/custom_nodes/Visual-Finisher/__init__.py`가 보이면 ComfyUI를 재시작하고 브라우저에서 **Ctrl+F5**를 누릅니다.
 3. **저장한 이미지만 보려면** 이미지 저장 또는 미리보기 노드가 있는 워크플로우를 엽니다. 상단의 **Visual Finisher**에서 **이미지 복원**을 누릅니다. 기본 폴더는 `ComfyUI/output`입니다. PNG, JPEG, WebP를 최근 수정 순으로 최대 20,000장까지 불러옵니다. 복원에는 체크포인트가 필요하지 않습니다.
 4. **새로 생성하려면** 고급형 예제를 열고 **Base SDXL · Select checkpoint** 또는 패널의 **체크포인트**에서 설치한 SDXL 모델을 선택합니다. **Hires fix**를 꺼 둔 상태에서 **이미지 생성**을 누르면 **최신 생성 배치**에서 기본 이미지를 볼 수 있습니다.
@@ -162,7 +162,7 @@ ComfyUI에서 [고급형](../../workflows/Visual_Finisher_SDXL_Advanced.json)을
 각 버전은 독립 패키지입니다. 필요한 워크플로우는 직접 백업하세요. 이전 워크플로우의 호환성은 보장하지 않습니다. 구버전 노드는 ComfyUI 공식 노드 교체 기능이 지원하는 범위에서만 전환하고, 새 버전으로 완전히 이전할 것을 강력히 권장합니다.
 
 1. 기존 작업과 필요한 임시 결과를 저장하고 ComfyUI를 종료합니다. 설치 방식이나 확장 폴더 이름이 바뀌면 이전 설치 폴더를 `ComfyUI/custom_nodes` 밖에 보관합니다. 다음 방법 중 하나만 선택하세요.
-   - **릴리스 ZIP** — [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases)에서 `Visual_Finisher_v3.21.zip`을 받습니다. 압축을 풀고 `Visual-Finisher` 폴더를 `ComfyUI/custom_nodes`에 넣습니다.
+   - **릴리스 ZIP** — [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases)에서 `Visual_Finisher_v3.21_Patch1.zip`을 받습니다. 압축을 풀고 `Visual-Finisher` 폴더를 `ComfyUI/custom_nodes`에 넣습니다.
    - **Git** — `ComfyUI/custom_nodes`에서 터미널을 열고 `git clone https://github.com/flynbird-cyber/Visual-Finisher.git`을 실행합니다.
 
    확장 기능은 한 번만 설치합니다. `Visual-Finisher` 폴더 바로 아래에 `__init__.py`가 있는지 확인합니다.

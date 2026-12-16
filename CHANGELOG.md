@@ -2,6 +2,10 @@
 
 [Back to the README](README.md) · [한글 변경 이력](CHANGELOG_KO.md)
 
+## v3.21 · Patch 1 · 2026-12-16 (KST)
+
+Save as now keeps the original image extension when you rename a copy. If a PNG was previously saved as `02`, press F2 in Windows and rename it to `02.png`.
+
 ## v3.21 · Revised 2026-12-16 (KST)
 
 Pick a saved image, run only the corrections you need and compare the result with the original. The new panel brings prompts, generation and post-processing together beside the preview.

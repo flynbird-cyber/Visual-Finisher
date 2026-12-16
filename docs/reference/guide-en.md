@@ -16,7 +16,7 @@ The panel screenshots were captured in v3.15.11 during development. The installe
 
 ## Quick Start
 
-1. **Install Visual Finisher.** Save your workflows and any temporary results you want to keep. Close ComfyUI. Extract `Visual_Finisher_v3.21.zip` from [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases) and place the `Visual-Finisher` folder in `ComfyUI/custom_nodes`. For Git installation, see below. Use only one method.
+1. **Install Visual Finisher.** Save your workflows and any temporary results you want to keep. Close ComfyUI. Extract `Visual_Finisher_v3.21_Patch1.zip` from [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases) and place the `Visual-Finisher` folder in `ComfyUI/custom_nodes`. For Git installation, see below. Use only one method.
 2. **Check the folder.** Look for `ComfyUI/custom_nodes/Visual-Finisher/__init__.py`. Restart ComfyUI and press **Ctrl+F5** in your browser.
 3. **To browse saved images**, open a workflow with a Save Image or Preview Image node. Click **Visual Finisher** in the toolbar and select **Restore Images**. The gallery loads up to 20,000 PNG, JPEG or WebP files, most recently modified first. The default folder is `ComfyUI/output`. Restoring images requires no checkpoint.
 4. **To generate an image**, open the Advanced example. Select your installed SDXL model in **Base SDXL · Select checkpoint** or the panel’s **Checkpoint** menu. Leave **Hires fix** off and click **Generate Images**. The base image appears in **Latest Batch**.
@@ -160,7 +160,7 @@ Official downloads are available only from this GitHub repository.
 Each version is a standalone package. Back up workflows you want to keep. Compatibility with older workflows is not guaranteed. Use ComfyUI’s official node replacement where available. We strongly recommend moving fully to the new version.
 
 1. Save your work and any temporary results, then close ComfyUI. If the installation method or extension folder name changes, keep the old installation outside `ComfyUI/custom_nodes`. Choose one method below.
-   - **Release ZIP** — Download `Visual_Finisher_v3.21.zip` from [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases). Extract it and place the `Visual-Finisher` folder in `ComfyUI/custom_nodes`.
+   - **Release ZIP** — Download `Visual_Finisher_v3.21_Patch1.zip` from [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases). Extract it and place the `Visual-Finisher` folder in `ComfyUI/custom_nodes`.
    - **Git** — Open a terminal in `ComfyUI/custom_nodes` and run `git clone https://github.com/flynbird-cyber/Visual-Finisher.git`.
 
    Keep one installation. Verify that `__init__.py` is directly inside the `Visual-Finisher` folder.

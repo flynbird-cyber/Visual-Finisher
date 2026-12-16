@@ -6,6 +6,8 @@
 
 최초 공개일 2026-12-03 · 개정일 2026-12-16 (KST)
 
+> **v3.21 · Patch 1** — 이제 ‘다른 이름으로 저장’에서 이름을 바꿔도 원본 확장자가 유지됩니다. 이전에 PNG 파일을 `02`로 저장했다면 윈도우에서 F2를 눌러 `02.png`로 바꾸세요.
+
 저장해 둔 한 장을 골라 원하는 보정만 적용하고 원본과 비교할 수 있습니다. 미리보기 옆에서 프롬프트 편집부터 생성과 후처리까지 이어서 작업합니다.
 
 https://github.com/user-attachments/assets/6a81684e-4b92-4b56-abfb-cb94591ccc99
@@ -82,7 +84,7 @@ ComfyUI에서 **저장한 이미지 최대 20,000장**을 갤러리로 다시 �
 
 ## 설치 · 업데이트
 
-작업 중인 워크플로와 보관할 임시 결과를 저장하고 ComfyUI를 종료합니다. [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases)에서 `Visual_Finisher_v3.21.zip` 파일을 받아 압축을 풉니다. `Visual-Finisher` 폴더를 통째로 `ComfyUI/custom_nodes` 안에 넣습니다. 아래 위치에 파일이 있는지 확인한 뒤 ComfyUI를 재시작하고 브라우저에서 **Ctrl+F5**를 누릅니다.
+작업 중인 워크플로와 보관할 임시 결과를 저장하고 ComfyUI를 종료합니다. [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases)에서 `Visual_Finisher_v3.21_Patch1.zip` 파일을 받아 압축을 풉니다. `Visual-Finisher` 폴더를 통째로 `ComfyUI/custom_nodes` 안에 넣습니다. 아래 위치에 파일이 있는지 확인한 뒤 ComfyUI를 재시작하고 브라우저에서 **Ctrl+F5**를 누릅니다.
 
 `ComfyUI/custom_nodes/Visual-Finisher/__init__.py`
 

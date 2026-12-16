@@ -9,6 +9,8 @@
 
 Перший випуск 2026-12-03 · Оновлено 2026-12-16 (KST)
 
+> **v3.21 · Patch 1** — Під час зміни назви у вікні «Зберегти як» зберігається початкове розширення зображення. Якщо ви раніше зберегли PNG під назвою `02`, натисніть F2 у Windows і перейменуйте файл на `02.png`.
+
 Виберіть збережене зображення, застосуйте потрібні зміни й порівняйте результат з оригіналом. Редактор запитів, створення та постобробка доступні поруч із попереднім переглядом.
 
 https://github.com/user-attachments/assets/6a81684e-4b92-4b56-abfb-cb94591ccc99
@@ -85,7 +87,7 @@ https://github.com/user-attachments/assets/6a81684e-4b92-4b56-abfb-cb94591ccc99
 
 ## Встановлення · Оновлення
 
-Збережіть робочі процеси й потрібні тимчасові результати. Закрийте ComfyUI. Завантажте `Visual_Finisher_v3.21.zip` зі сторінки [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases) і розпакуйте всю папку `Visual-Finisher` у `ComfyUI/custom_nodes`. Перевірте, чи є файл за вказаним нижче шляхом. Запустіть ComfyUI та натисніть **Ctrl+F5** у браузері.
+Збережіть робочі процеси й потрібні тимчасові результати. Закрийте ComfyUI. Завантажте `Visual_Finisher_v3.21_Patch1.zip` зі сторінки [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases) і розпакуйте всю папку `Visual-Finisher` у `ComfyUI/custom_nodes`. Перевірте, чи є файл за вказаним нижче шляхом. Запустіть ComfyUI та натисніть **Ctrl+F5** у браузері.
 
 `ComfyUI/custom_nodes/Visual-Finisher/__init__.py`
 

@@ -20,7 +20,7 @@ Primeira versão 2026-12-03 · Revisão 2026-12-16 (KST)
 
 ## Instalação
 
-Salve seus fluxos de trabalho e os resultados temporários que deseja guardar. Feche o ComfyUI. Baixe `Visual_Finisher_v3.21.zip` em [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases) e extraia a pasta `Visual-Finisher` inteira em `ComfyUI/custom_nodes`. Confira se o arquivo abaixo está no lugar, reinicie o ComfyUI e pressione **Ctrl+F5** no navegador.
+Salve seus fluxos de trabalho e os resultados temporários que deseja guardar. Feche o ComfyUI. Baixe `Visual_Finisher_v3.21_Patch1.zip` em [GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases) e extraia a pasta `Visual-Finisher` inteira em `ComfyUI/custom_nodes`. Confira se o arquivo abaixo está no lugar, reinicie o ComfyUI e pressione **Ctrl+F5** no navegador.
 
 `ComfyUI/custom_nodes/Visual-Finisher/__init__.py`
 
