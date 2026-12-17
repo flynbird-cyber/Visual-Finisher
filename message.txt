@@ -1,2 +1,18 @@
-🎉 Happy New Year!
-I’m always working on handy new features, so please visit the repository often!
+🎄 A little Christmas present from FOR_000!
+
+Visual Finisher v3.21 Patch 1 is available.
+The Save as file extension problem has been fixed.
+
+🐱 A major update is also being prepared!
+
+• Massive gallery expansion from 20,000 to 2,000,000 images (100× the current limit, planned)
+• Support for more AI models and automatic workflow setup
+• Save one image in 11 different file formats
+• Dedicated Ultimate SD Upscale control panel
+• Expandable ADetailer slots beyond the current 8 slots
+• Live preview resolution up to 32K
+
+I am developing these functions by myself, one by one.
+
+Please look forward to it!
+All these new features will be free.
