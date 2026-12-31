@@ -2,6 +2,41 @@
 
 <table><tr><td valign="top"><details><summary><strong>🌐 Language</strong> · 基本語言 · 繁體中文</summary><p><a href="../../README.md">English</a> · <a href="../../README_KO.md">한국어</a> · <a href="../ja/README.md">日本語</a> · <a href="../zh/README.md">简体中文</a><br><a href="README.md"><strong>繁體中文</strong></a> · <a href="../fr/README.md">Français</a> · <a href="../es/README.md">Español</a> · <a href="../ru/README.md">Русский</a><br><a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../tr/README.md">Türkçe</a> · <a href="../it/README.md">Italiano</a></p></details></td><td valign="top"><a href="../uk/README.md">Українська</a></td></tr></table>
 
+## 通知 · 下一版本推出預告
+
+公告日期：2027 年 1 月 1 日
+
+| 項目 | 內容 |
+| --- | --- |
+| 進度 | 全部功能已完成 90% 以上 |
+| 剩餘工作 | 加入便利功能、基本測試 |
+| 預計推出 | 2027 年 1 月 1 日起 5 天內 |
+| 使用條件 | 免費 · 開放原始碼（AGPL-3.0） |
+| 最新消息 | 本儲存庫的 [Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases) · [Reddit FOR_000 個人檔案](https://www.reddit.com/user/FOR_000/)的新貼文 |
+| 意見回饋 | [GitHub Issues](https://github.com/flynbird-cyber/Visual-Finisher/issues) |
+
+**主要變更**
+
+| 項目 | 內容 |
+| --- | --- |
+| 支援的模型 | 9 種：SDXL（包含 Illustrious 與 Pony）、FLUX.1 Dev、FLUX.1 Schnell、Z-Image、Qwen-Image 2.1、Krea 2、MOSS-Image、Anima、SD 1.5 |
+| 模型切換 | 自動設定工作流程，保留各模型的提示詞與設定 |
+| 節點管理 | 依功能自動連接與移除節點 |
+| LoRA | 最多儲存 200 組，管理觸發詞 |
+| ADetailer | 最多 200 個欄位 |
+| Ultimate SD Upscale | 專屬設定面板 |
+| 圖庫 | 最多 2,000,000 張（目前 20,000 張） |
+| 影像儲存 | 11 種檔案格式 |
+| 設定保存 | 將目前設定存成圖片，用 COPY 還原 |
+| 視窗整理 | 一鍵排列最小化的視窗與備忘錄，並顯示原本的位置 |
+| 使用手冊 | 從標題到對應功能位置的引導線 |
+
+⭐ 為本儲存庫加上星號，有助於提早推出。
+
+*詳細內容在推出前可能會有變動。*
+
+---
+
 [版本說明](RELEASE_NOTES.md) · [下載 · GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases) · [SDXL Advanced](../../workflows/Visual_Finisher_SDXL_Advanced.json)
 
 在 ComfyUI 中將最多 **20,000 張已儲存的影像**重新載入圖庫。選一張進行放大或修飾，同時保留原圖。這款免費的開放原始碼擴充功能可直接還原 PNG、JPEG 和 WebP 影像，無須載入模型或另裝圖庫套件。

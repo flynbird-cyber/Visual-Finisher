@@ -2,6 +2,41 @@
 
 <table><tr><td valign="top"><details><summary><strong>🌐 Language</strong> · Temel dil · Türkçe</summary><p><a href="../../README.md">English</a> · <a href="../../README_KO.md">한국어</a> · <a href="../ja/README.md">日本語</a> · <a href="../zh/README.md">简体中文</a><br><a href="../zh-TW/README.md">繁體中文</a> · <a href="../fr/README.md">Français</a> · <a href="../es/README.md">Español</a> · <a href="../ru/README.md">Русский</a><br><a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="README.md"><strong>Türkçe</strong></a> · <a href="../it/README.md">Italiano</a></p></details></td><td valign="top"><a href="../uk/README.md">Українська</a></td></tr></table>
 
+## Duyuru · Yaklaşan sürüm
+
+Yayım tarihi: 1 Ocak 2027
+
+| Konu | Ayrıntılar |
+| --- | --- |
+| İlerleme | Tüm özelliklerin %90’ından fazlası tamamlandı |
+| Kalan işler | Kullanımı kolaylaştıran ek özellikler, temel testler |
+| Planlanan yayın | 1 Ocak 2027’den itibaren 5 gün içinde |
+| Kullanım koşulları | Ücretsiz ve açık kaynak (AGPL-3.0) |
+| Haberler | Bu depodaki [Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases) · [Reddit FOR_000 profilindeki](https://www.reddit.com/user/FOR_000/) yeni gönderiler |
+| Öneriler | [GitHub Issues](https://github.com/flynbird-cyber/Visual-Finisher/issues) |
+
+**Başlıca değişiklikler**
+
+| Özellik | Ayrıntılar |
+| --- | --- |
+| Desteklenen modeller | 9 model: SDXL (Illustrious ve Pony dahil), FLUX.1 Dev, FLUX.1 Schnell, Z-Image, Qwen-Image 2.1, Krea 2, MOSS-Image, Anima, SD 1.5 |
+| Model değiştirme | İş akışının otomatik kurulumu; her model için istemler ve ayarlar korunur |
+| Düğüm yönetimi | Her özelliğin düğümlerinin otomatik bağlanması ve kaldırılması |
+| LoRA | Tetikleyici kelimeleriyle birlikte 200’e kadar kayıtlı set |
+| ADetailer | 200’e kadar yuva |
+| Ultimate SD Upscale | Ayrı ayarlar paneli |
+| Galeri | 2.000.000’a kadar görüntü (şu anda 20.000) |
+| Görüntü kaydetme | 11 dosya biçimi |
+| Ayarları saklama | Geçerli ayarların görüntü olarak kaydedilmesi ve COPY ile geri yüklenmesi |
+| Pencere düzenleme | Simge durumuna küçültülmüş pencerelerin ve notların tek tıkla düzenlenmesi, özgün yerlerinin gösterilmesi |
+| Kullanım kılavuzu | Başlıklardan paneldeki ilgili özelliklere kılavuz çizgiler |
+
+⭐ Bu depoya verilen yıldızlar, sürümün daha erken yayımlanmasına yardımcı olur.
+
+*Ayrıntılar yayından önce değişebilir.*
+
+---
+
 [Sürüm notları](RELEASE_NOTES.md) · [İndir · GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases) · [SDXL Advanced](../../workflows/Visual_Finisher_SDXL_Advanced.json)
 
 ComfyUI içinde **20.000 kayıtlı görüntüye** kadar bir galeri açın. Büyütmek veya düzeltmek istediğiniz görüntüyü seçin ve özgün dosyayı koruyun. Bu ücretsiz ve açık kaynaklı uzantı, model yüklemeden ve ek bir galeri uzantısı gerektirmeden PNG, JPEG ve WebP dosyalarını okur.

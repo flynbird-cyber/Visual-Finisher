@@ -2,6 +2,41 @@
 
 <table><tr><td valign="top"><details><summary><strong>🌐 Language</strong> · Langue principale · Français</summary><p><a href="../../README.md">English</a> · <a href="../../README_KO.md">한국어</a> · <a href="../ja/README.md">日本語</a> · <a href="../zh/README.md">简体中文</a><br><a href="../zh-TW/README.md">繁體中文</a> · <a href="README.md"><strong>Français</strong></a> · <a href="../es/README.md">Español</a> · <a href="../ru/README.md">Русский</a><br><a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../tr/README.md">Türkçe</a> · <a href="../it/README.md">Italiano</a></p></details></td><td valign="top"><a href="../uk/README.md">Українська</a></td></tr></table>
 
+## Avis · Prochaine version
+
+Publié le 1er janvier 2027
+
+| Rubrique | Détails |
+| --- | --- |
+| Avancement | Plus de 90 % des fonctionnalités réalisées |
+| Travaux restants | Ajout de fonctionnalités pratiques, tests de base |
+| Sortie prévue | Dans les 5 jours à compter du 1er janvier 2027 |
+| Conditions d’utilisation | Gratuit et open source (AGPL-3.0) |
+| Actualités | [Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases) de ce dépôt · Nouvelles publications du [profil Reddit FOR_000](https://www.reddit.com/user/FOR_000/) |
+| Suggestions | [GitHub Issues](https://github.com/flynbird-cyber/Visual-Finisher/issues) |
+
+**Principaux changements**
+
+| Fonction | Détails |
+| --- | --- |
+| Modèles pris en charge | 9 modèles : SDXL (Illustrious et Pony compris), FLUX.1 Dev, FLUX.1 Schnell, Z-Image, Qwen-Image 2.1, Krea 2, MOSS-Image, Anima, SD 1.5 |
+| Changement de modèle | Configuration automatique du flux de travail ; invites et réglages conservés pour chaque modèle |
+| Gestion des nœuds | Connexion et retrait automatiques des nœuds pour chaque fonction |
+| LoRA | Jusqu’à 200 ensembles enregistrés avec leurs mots déclencheurs |
+| ADetailer | Jusqu’à 200 emplacements |
+| Ultimate SD Upscale | Panneau de réglages dédié |
+| Galerie | Jusqu’à 2 000 000 d’images (20 000 actuellement) |
+| Enregistrement des images | 11 formats de fichier |
+| Sauvegarde des réglages | Réglages actuels enregistrés sous forme d’image et restaurés avec COPY |
+| Organisation des fenêtres | Rangement en un clic des fenêtres réduites et des mémos, avec indication de leur position d’origine |
+| Mode d’emploi | Lignes de repère entre les titres et les fonctions du panneau |
+
+⭐ Les étoiles attribuées à ce dépôt aident à avancer la sortie.
+
+*Les détails peuvent changer avant la sortie.*
+
+---
+
 [Notes de version](RELEASE_NOTES.md) · [Téléchargement · GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases) · [SDXL Advanced](../../workflows/Visual_Finisher_SDXL_Advanced.json)
 
 Retrouvez jusqu’à **20 000 images enregistrées** dans la galerie de ComfyUI. Choisissez une image à agrandir ou à retoucher tout en conservant l’original. Cette extension libre et gratuite restaure les fichiers PNG, JPEG et WebP sans point de contrôle ni autre extension de galerie.

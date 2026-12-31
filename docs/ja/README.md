@@ -2,6 +2,41 @@
 
 <table><tr><td valign="top"><details><summary><strong>🌐 Language</strong> · 基本言語 · 日本語</summary><p><a href="../../README.md">English</a> · <a href="../../README_KO.md">한국어</a> · <a href="README.md"><strong>日本語</strong></a> · <a href="../zh/README.md">简体中文</a><br><a href="../zh-TW/README.md">繁體中文</a> · <a href="../fr/README.md">Français</a> · <a href="../es/README.md">Español</a> · <a href="../ru/README.md">Русский</a><br><a href="../pt-BR/README.md">Português (Brasil)</a> · <a href="../tr/README.md">Türkçe</a> · <a href="../it/README.md">Italiano</a></p></details></td><td valign="top"><a href="../uk/README.md">Українська</a></td></tr></table>
 
+## お知らせ · 次期バージョン公開のご案内
+
+掲載日：2027年1月1日
+
+| 項目 | 内容 |
+| --- | --- |
+| 進捗状況 | 全機能の90%以上を実装済み |
+| 残りの作業 | 使いやすさを高める機能の追加、基本テスト |
+| 公開予定 | 2027年1月1日から5日以内 |
+| 利用条件 | 無料 · オープンソース（AGPL-3.0） |
+| 最新情報 | 本リポジトリの[Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases) · [RedditのFOR_000プロフィール](https://www.reddit.com/user/FOR_000/)の新しい投稿 |
+| ご意見 | [GitHub Issues](https://github.com/flynbird-cyber/Visual-Finisher/issues) |
+
+**主な変更点**
+
+| 項目 | 内容 |
+| --- | --- |
+| 対応モデル | 9種類：SDXL（Illustrious、Ponyを含む）、FLUX.1 Dev、FLUX.1 Schnell、Z-Image、Qwen-Image 2.1、Krea 2、MOSS-Image、Anima、SD 1.5 |
+| モデルの切り替え | ワークフローの自動構成、モデルごとのプロンプトと設定の保持 |
+| ノード管理 | 機能ごとのノードの自動接続と取り外し |
+| LoRA | 最大200セットを保存、トリガーワードの管理 |
+| ADetailer | 最大200スロット |
+| Ultimate SD Upscale | 専用の設定パネル |
+| 画像ギャラリー | 最大2,000,000枚（現在20,000枚） |
+| 画像の保存 | 11種類のファイル形式 |
+| 設定の保存 | 現在の設定を画像として保存、COPYで復元 |
+| ウィンドウの整理 | 最小化したウィンドウとメモの一括整列、元の位置の表示 |
+| 使い方 | 見出しから該当する機能の位置への案内線 |
+
+⭐ 本リポジトリへのスターは、公開を早める助けになります。
+
+*詳細は公開までに変更される場合があります。*
+
+---
+
 [リリースノート](RELEASE_NOTES.md) · [ダウンロード · GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases) · [SDXL Advanced](../../workflows/Visual_Finisher_SDXL_Advanced.json)
 
 ComfyUI で**保存済みの画像を最大 20,000 枚**までギャラリーに呼び戻せます。気に入った 1 枚を選び、原本を残したまま拡大や補正ができます。無料のオープンソース拡張機能です。PNG、JPEG、WebP の復元にはチェックポイントも追加のギャラリー拡張機能も不要です。
