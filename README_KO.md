@@ -2,6 +2,41 @@
 
 <table><tr><td valign="top"><details><summary><strong>🌐 Language</strong> · 기본언어 · 한국어</summary><p><a href="README.md">English</a> · <a href="README_KO.md"><strong>한국어</strong></a> · <a href="docs/ja/README.md">日本語</a> · <a href="docs/zh/README.md">简体中文</a><br><a href="docs/zh-TW/README.md">繁體中文</a> · <a href="docs/fr/README.md">Français</a> · <a href="docs/es/README.md">Español</a> · <a href="docs/ru/README.md">Русский</a><br><a href="docs/pt-BR/README.md">Português (Brasil)</a> · <a href="docs/tr/README.md">Türkçe</a> · <a href="docs/it/README.md">Italiano</a></p></details></td><td valign="top"><a href="docs/uk/README.md">Українська</a></td></tr></table>
 
+## 공지 · 차기 버전 공개 안내
+
+게시일: 2027년 1월 1일
+
+| 구분 | 내용 |
+| --- | --- |
+| 진행 상황 | 전체 기능 구현 90% 이상 완료 |
+| 남은 작업 | 사용자 편의 기능 추가, 기본 테스트 |
+| 공개 예정 | 2027년 1월 1일부터 5일 이내 |
+| 이용 조건 | 무료 · 오픈소스(AGPL-3.0) |
+| 소식 확인 | 이 저장소의 [Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases) · [레딧 FOR_000 프로필](https://www.reddit.com/user/FOR_000/)의 새 게시물 |
+| 의견 접수 | [GitHub Issues](https://github.com/flynbird-cyber/Visual-Finisher/issues) |
+
+**주요 변경 사항**
+
+| 항목 | 내용 |
+| --- | --- |
+| 지원 모델 | 9종: SDXL(Illustrious, Pony 포함), FLUX.1 Dev, FLUX.1 Schnell, Z-Image, Qwen-Image 2.1, Krea 2, MOSS-Image, Anima, SD 1.5 |
+| 모델 전환 | 워크플로 자동 구성, 모델별 프롬프트와 설정 유지 |
+| 노드 관리 | 기능별 노드 자동 연결 및 해제 |
+| 로라 | 세트 최대 200개 저장, 트리거 단어 관리 |
+| 에이디테일러 | 슬롯 최대 200개 |
+| 얼티밋 SD 업스케일 | 전용 설정 패널 |
+| 이미지 갤러리 | 최대 2,000,000장(현재 20,000장) |
+| 이미지 저장 | 11개 파일 형식 |
+| 설정 보관 | 현재 설정을 이미지로 저장, COPY로 복원 |
+| 창 정리 | 최소화한 창과 메모 일괄 정렬, 원래 위치 표시 |
+| 사용 설명서 | 제목에서 해당 기능 위치로 안내선 표시 |
+
+⭐ 이 저장소의 별(Star)은 공개를 앞당기는 데 도움이 됩니다.
+
+*세부 사양은 공개 전까지 변경될 수 있습니다.*
+
+---
+
 [릴리즈 노트](RELEASE_NOTES_KO.md) · [다운로드 · GitHub Releases](https://github.com/flynbird-cyber/Visual-Finisher/releases) · [SDXL Advanced](workflows/Visual_Finisher_SDXL_Advanced.json)
 
 ComfyUI에서 **저장한 이미지 최대 20,000장**을 갤러리로 다시 불러옵니다. 원본을 보존하면서 마음에 드는 한 장만 골라 확대하거나 보정할 수 있습니다. 무료 오픈소스 확장 기능이며 PNG, JPEG, WebP를 복원할 때는 체크포인트나 별도 갤러리 확장이 필요 없습니다.
