@@ -1,24 +1,34 @@
-🎁 FOR_000’s next gift is just a “little” bigger!
+🎁 FOR_000’s “little” gift is almost ready!
 
-Visual Finisher v3.21 Patch 1 is now available.
-I’ve fixed the file extension issue with “Save as”.
+More than 90% of the next Visual Finisher is finished.
+I am adding a few more features to make it easier to use. After some basic testing, I will release it within 5 days from today (January 1, 2027).
 
-😺 And now I’m working on a major update!
+😺 So, how big did “a little” get?
 
-• I’m raising the gallery limit from 20,000 to 2,000,000 images (100 times the current limit).
-• Visual Finisher will support more AI models and automatically set up the workflow for the model you select.
-• You’ll be able to save a single image in 11 different file formats.
-• Ultimate SD Upscale will have its own settings panel.
-• You’ll be able to expand ADetailer beyond the current 8 slots.
-• Live previews will support resolutions up to 32K.
+• 9 AI models in one panel: SDXL (Illustrious and Pony included), FLUX.1 Dev, FLUX.1 Schnell, Z-Image, Qwen-Image 2.1, Krea 2, MOSS-Image, Anima and SD 1.5. Choose one, and its workflow will be set up for you.
+• Go back to an earlier model, and your prompts and settings will still be there.
+• Check a feature, and its nodes are connected. Uncheck it, and they are removed.
+• LoRA support, as many of you asked. You can save up to 200 LoRA sets together with their trigger words.
+• Up to 200 ADetailer slots, and a separate settings panel for Ultimate SD Upscale.
+• A gallery for up to 2,000,000 images (100 times the current limit).
+• 11 different file formats for saving a single image.
+• A camera button that saves your current settings as a picture. Later, select that picture and press COPY to bring them back.
+• A button that gathers your minimized windows and memos as small stickers. Hover over a sticker, and a yellow line shows where it came from.
+• A user manual that shows the way. Hover over a heading, and a line points to that feature on the panel.
 
-😸 That’s what I meant by “a little”.
+😸 I still think it is “a little”.
 
-I’m building all these features on my own, one at a time.
+Please stop by from time to time and check my GitHub repository and the new posts on my Reddit profile. Both links are below.
 
-Thank you all for using Visual Finisher.
-Stay tuned for what’s next!
+⭐ I have one small request. Please leave a star on GitHub. Every star fires up my booster, and the release will come sooner! 🚀
 
-🎁 All the new features will be free.
+LoRA and more models were your ideas. Thank you for your suggestions.
+If you need anything else, please tell me on GitHub.
+
+I am building all of this on my own, one feature at a time.
+
+🎁 As I promised, everything will be free.
+
+Happy New Year!
 
 FOR_000
