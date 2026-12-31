@@ -15,6 +15,7 @@ I am adding a few more features to make it easier to use. After some basic testi
 • A camera button that saves your current settings as a picture. Later, select that picture and press COPY to bring them back.
 • A button that gathers your minimized windows and memos as small stickers. Hover over a sticker, and a yellow line shows where it came from.
 • A user manual that shows the way. Hover over a heading, and a line points to that feature on the panel.
+• 4 new languages: German, Hindi, Polish and Indonesian. That makes 16 in total.
 
 😸 I still think it is “a little”.
 

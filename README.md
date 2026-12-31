@@ -30,6 +30,7 @@ Posted: January 1, 2027
 | Settings backup | Current settings saved as an image and restored with COPY |
 | Window arrangement | One-click arrangement of minimized windows and memos, with lines to their original positions |
 | User manual | Guide lines from headings to the matching panel features |
+| Languages | German, Hindi, Polish and Indonesian added (16 languages in total) |
 
 ⭐ Stars on this repository help bring the release forward.
 

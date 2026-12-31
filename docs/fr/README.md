@@ -30,6 +30,7 @@ Publié le 1er janvier 2027
 | Sauvegarde des réglages | Réglages actuels enregistrés sous forme d’image et restaurés avec COPY |
 | Organisation des fenêtres | Rangement en un clic des fenêtres réduites et des mémos, avec indication de leur position d’origine |
 | Mode d’emploi | Lignes de repère entre les titres et les fonctions du panneau |
+| Langues | Ajout de l’allemand, du hindi, du polonais et de l’indonésien (16 langues au total) |
 
 ⭐ Les étoiles attribuées à ce dépôt aident à avancer la sortie.
 

@@ -30,6 +30,7 @@ Publicado el 1 de enero de 2027
 | Copia de los ajustes | Ajustes actuales guardados como imagen y recuperados con COPY |
 | Organización de ventanas | Ventanas minimizadas y notas ordenadas con un clic, con indicación de su posición original |
 | Manual de uso | Líneas guía desde los títulos hasta las funciones del panel |
+| Idiomas | Se añaden el alemán, el hindi, el polaco y el indonesio (16 idiomas en total) |
 
 ⭐ Las estrellas en este repositorio ayudan a adelantar la publicación.
 

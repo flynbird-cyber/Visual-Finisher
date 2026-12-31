@@ -30,6 +30,7 @@ Yayım tarihi: 1 Ocak 2027
 | Ayarları saklama | Geçerli ayarların görüntü olarak kaydedilmesi ve COPY ile geri yüklenmesi |
 | Pencere düzenleme | Simge durumuna küçültülmüş pencerelerin ve notların tek tıkla düzenlenmesi, özgün yerlerinin gösterilmesi |
 | Kullanım kılavuzu | Başlıklardan paneldeki ilgili özelliklere kılavuz çizgiler |
+| Diller | Almanca, Hintçe, Lehçe ve Endonezce eklendi (toplam 16 dil) |
 
 ⭐ Bu depoya verilen yıldızlar, sürümün daha erken yayımlanmasına yardımcı olur.
 

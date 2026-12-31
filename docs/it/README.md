@@ -30,6 +30,7 @@ Pubblicato il 1° gennaio 2027
 | Salvataggio delle impostazioni | Impostazioni attuali salvate come immagine e ripristinate con COPY |
 | Riordino delle finestre | Finestre ridotte a icona e promemoria riordinati con un clic, con l’indicazione della posizione originale |
 | Guida utente | Linee di collegamento dai titoli alle funzioni del pannello |
+| Lingue | Aggiunti tedesco, hindi, polacco e indonesiano (16 lingue in totale) |
 
 ⭐ Le stelle a questo repository aiutano ad anticipare l’uscita.
 

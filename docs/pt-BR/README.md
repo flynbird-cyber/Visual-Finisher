@@ -30,6 +30,7 @@ Publicado em 1º de janeiro de 2027
 | Cópia dos ajustes | Ajustes atuais salvos como imagem e restaurados com COPY |
 | Organização das janelas | Janelas minimizadas e anotações organizadas com um clique, com indicação da posição original |
 | Manual de uso | Linhas-guia dos títulos até os recursos do painel |
+| Idiomas | Inclusão de alemão, hindi, polonês e indonésio (16 idiomas no total) |
 
 ⭐ Estrelas neste repositório ajudam a antecipar o lançamento.
 
